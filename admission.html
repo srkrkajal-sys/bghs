@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bali Gramin High School (H.S) - Admission Form 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Noto+Serif+Bengali:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #003366;
+    --accent: #c00000;
+    --bg-tint: #f4f7fb;
+    --warn-bg: #fff9f0;
+    --warn-border: #d97706;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #e9ecef;
+    font-family: "Segoe UI", "Hind Siliguri", "SolaimanLipi", "Nirmala UI", Arial, sans-serif;
+    color: #111;
+    padding-bottom: 30px;
+  }
+
+  body.lang-bn {
+    font-family: "Hind Siliguri", "SolaimanLipi", "Kalpurush", "Nirmala UI", sans-serif;
+  }
+
+  body.lang-bn .school-name {
+    font-family: "Noto Serif Bengali", "Hind Siliguri", "SolaimanLipi", "Nirmala UI", serif;
+    font-size: 24px;
+    font-weight: 900;
+    line-height: 1.1;
+  }
+
+  body.lang-bn .cp-title {
+    font-family: "Noto Serif Bengali", "Hind Siliguri", "SolaimanLipi", "Nirmala UI", serif;
+    font-size: 13.5px;
+    font-weight: 800;
+  }
+
+  .toolbar {
+    background: #0f2942;
+    color: #fff;
+    padding: 9px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+    justify-content: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 3px solid #f59e0b;
+  }
+
+  .toolbar button, .toolbar label.btn, .toolbar a.btn-home {
+    background: #3b82f6;
+    color: #fff;
+    border: none;
+    padding: 6px 11px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .btn-home { background: #dc2626 !important; }
+  .btn-green { background: #10b981 !important; }
+  .btn-teal { background: #0d9488 !important; }
+  .btn-orange { background: #f59e0b !important; color: #111 !important; }
+  .btn-dark { background: #475569 !important; }
+  .btn-purple { background: #8b5cf6 !important; }
+  .toolbar input[type="file"] { display: none; }
+
+  .status-badge {
+    background: #091929;
+    padding: 5px 9px;
+    border-radius: 5px;
+    font-size: 12px;
+    border: 1px solid #334155;
+  }
+
+  /* A4 PAGE */
+  .legal-page {
+    width: 8.27in;
+    min-height: 11.69in;
+    background: #fff;
+    margin: 12px auto;
+    padding: 0.16in 0.28in;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .form-box {
+    border: 2px solid var(--primary);
+    padding: 7px 12px;
+  }
+
+  .header {
+    display: grid;
+    grid-template-columns: 68px 1fr 120px;
+    gap: 7px;
+    align-items: center;
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 5px;
+    margin-bottom: 6px;
+  }
+
+  .logo-box {
+    width: 64px;
+    height: 64px;
+    border: 1px dashed #888;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 8.5px;
+    color: #666;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .logo-box img { width: 100%; height: 100%; object-fit: contain; }
+
+  .school-info { text-align: center; }
+
+  .school-name {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--primary);
+  }
+
+  .school-address { font-size: 10.5px; font-weight: 600; margin: 1px 0; }
+  .school-email { font-size: 10px; font-weight: 600; color: #333; margin-bottom: 3px; }
+
+  .form-title {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    padding: 1px 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    border-radius: 3px;
+  }
+
+  .form-meta { text-align: center; }
+  .form-no-label { font-size: 9.5px; font-weight: 700; }
+
+  .form-no-box {
+    border: 2px solid var(--accent);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 800;
+    padding: 1px 4px;
+    margin: 1px 0 3px;
+    background: #fff5f5;
+  }
+
+  .date-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 3px;
+    font-size: 10.5px;
+    font-weight: 700;
+  }
+
+  .date-input {
+    width: 70px;
+    border: none;
+    border-bottom: 1px solid #333;
+    font-size: 10.5px;
+    text-align: center;
+    outline: none;
+    background: transparent;
+  }
+
+  .top-section {
+    display: grid;
+    grid-template-columns: 1fr 100px;
+    gap: 10px;
+    align-items: start;
+  }
+
+  .photo-box {
+    width: 96px;
+    height: 122px;
+    border: 1.5px solid #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 9px;
+    color: #555;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .photo-box img { width: 100%; height: 100%; object-fit: cover; }
+
+  .field-row {
+    display: flex;
+    align-items: flex-end;
+    margin-bottom: 4.5px;
+    gap: 9px;
+  }
+
+  .field-group {
+    display: flex;
+    align-items: flex-end;
+    flex: 1;
+    gap: 4px;
+  }
+
+  .field-label {
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .field-input {
+    flex: 1;
+    border: none;
+    border-bottom: 1px solid #333;
+    font-size: 11.5px;
+    font-family: inherit;
+    padding: 1px 4px;
+    outline: none;
+    background: transparent;
+    width: 100%;
+  }
+
+  .field-input:focus, .date-input:focus {
+    background: #f0f7ff;
+    border-bottom: 1.5px solid var(--primary);
+  }
+
+  .docs-box {
+    margin-top: 4px;
+    padding: 4px 8px;
+    background: var(--bg-tint);
+    border: 1px solid #b6c6d8;
+    border-radius: 4px;
+  }
+
+  .docs-title {
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 2px;
+    text-decoration: underline;
+  }
+
+  .docs-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px 10px;
+    font-size: 10px;
+    font-weight: 600;
+    list-style: none;
+  }
+
+  .rules-box {
+    margin-top: 4px;
+    padding: 4px 8px;
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-border);
+    border-radius: 4px;
+  }
+
+  .rules-title {
+    font-size: 10.5px;
+    font-weight: 800;
+    color: #9a3412;
+    margin-bottom: 1px;
+    text-decoration: underline;
+  }
+
+  .rules-text {
+    font-size: 9.6px;
+    line-height: 1.22;
+    color: #222;
+  }
+
+  .declaration {
+    margin-top: 3px;
+    font-size: 9.8px;
+    font-style: italic;
+    font-weight: 600;
+    line-height: 1.22;
+  }
+
+  .signatures {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+    padding: 0 3px;
+    gap: 10px;
+  }
+
+  .sig-line {
+    flex: 1;
+    max-width: 190px;
+    border-top: 1px solid #222;
+    text-align: center;
+    padding-top: 2px;
+    font-size: 10.5px;
+    font-weight: 700;
+  }
+
+  .office-strip {
+    margin-top: 5px;
+    padding-top: 4px;
+    border-top: 1.5px dashed #888;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 10.5px;
+  }
+
+  .office-tag {
+    background: #333;
+    color: #fff;
+    padding: 1px 5px;
+    font-size: 9.5px;
+    font-weight: 700;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  .cut-line {
+    text-align: center;
+    font-size: 9px;
+    color: #555;
+    letter-spacing: 2px;
+    margin: 5px 0;
+    border-top: 1.5px dashed #555;
+    line-height: 0.1em;
+  }
+
+  .cut-line span { background: #fff; padding: 0 8px; }
+
+  .counterpart-box {
+    border: 2px solid var(--primary);
+    padding: 6px 12px;
+  }
+
+  .cp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1.5px solid var(--primary);
+    padding-bottom: 4px;
+    margin-bottom: 5px;
+  }
+
+  .cp-title { font-size: 12px; font-weight: 800; color: var(--primary); }
+  .cp-address { font-size: 10px; font-weight: 600; }
+
+  .cp-dates-strip {
+    display: flex;
+    gap: 12px;
+    background: var(--bg-tint);
+    border: 1px solid #cbd5e1;
+    padding: 4px 8px;
+    border-radius: 3px;
+    margin-top: 4px;
+  }
+
+  .cp-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 13px;
+  }
+
+  .cp-note { font-size: 9.5px; color: #444; font-style: italic; }
+
+  #bulkPrintContainer { display: none; }
+
+  @page {
+    size: A4 portrait;
+    margin: 0.14in;
+  }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .toolbar { display: none !important; }
+
+    .legal-page {
+      width: 100%;
+      min-height: auto;
+      margin: 0;
+      padding: 0;
+      box-shadow: none;
+    }
+
+    .logo-box { border: none; }
+    .field-input:focus, .date-input:focus { background: transparent; }
+
+    body.is-bulk-printing > .legal-page { display: none !important; }
+    body.is-bulk-printing #bulkPrintContainer { display: block !important; }
+
+    .bulk-page-break {
+      page-break-after: always;
+      break-after: page;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <!-- মূল ওয়েবসাইটে ফিরে যাওয়ার বাটন (সংশোধিত) -->
+  <a href="Website.html" class="btn-home">🏠 মূল ওয়েবসাইট (Home)</a>
+  <button class="btn-purple" onclick="toggleLanguage()" id="langBtn">বাংলায় দেখুন (Switch to Bangla)</button>
+  <button class="btn-teal" onclick="saveRecordOnly()">💾 Save Form Data</button>
+  <button class="btn-green" onclick="printAndNext()">🖨️ Print Single & Next</button>
+  <button class="btn-orange" onclick="bulkPrintForms()">📚 Bulk Print (10/20 Forms)</button>
+  <button class="btn-dark" onclick="clearForm()">🧹 Clear Fields</button>
+  <label class="btn btn-dark">
+    🏫 Upload Logo
+    <input type="file" accept="image/*" onchange="uploadLogo(event)">
+  </label>
+  <button class="btn-dark" onclick="toggleEditMode()" id="editBtn">✏️ Edit Labels: OFF</button>
+  <button class="btn-dark" onclick="setCustomFormNo()">🔢 Set Form No.</button>
+  <button class="btn-green" onclick="exportToCSV()">📊 Export Excel (CSV)</button>
+  <span class="status-badge">Saved: <b id="recordCount">0</b></span>
+</div>
+
+<div class="legal-page" id="singleFormPage">
+
+  <div class="form-box">
+    <div class="header">
+      <div class="logo-box" onclick="document.querySelector('input[type=file]').click()" id="logoContainer">
+        <span>[SCHOOL LOGO]<br>Click to Upload</span>
+      </div>
+
+      <div class="school-info">
+        <div class="school-name" data-i18n="schoolName">BALI GRAMIN HIGH SCHOOL (H.S)</div>
+        <div class="school-address" data-i18n="schoolAddress">Bali Palpara, Bali Gokulpur, Murshidabad, Pin - 742302</div>
+        <div class="school-email" data-i18n="schoolEmail">Email: bghs090@gmail.com</div>
+        <div class="form-title" data-i18n="formTitle">ADMISSION FORM (SESSION: 2027)</div>
+      </div>
+
+      <div class="form-meta">
+        <div class="form-no-label" data-i18n="formNoLabel">FORM NO:</div>
+        <div class="form-no-box" id="mainFormNo">BGHS-2027-0001</div>
+        <div class="date-row">
+          <span data-i18n="dateLabel">Date:</span>
+          <input type="text" class="date-input" id="inDate" oninput="syncCounterpart()">
+        </div>
+      </div>
+    </div>
+
+    <div class="top-section">
+      <div>
+        <div class="field-row">
+          <div class="field-group">
+            <span class="field-label" data-i18n="f1">1. Student's Full Name:</span>
+            <input type="text" class="field-input" id="inName" oninput="syncCounterpart()">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <span class="field-label" data-i18n="fPen">2. PEN No.:</span>
+            <input type="text" class="field-input" id="inPenNo">
+          </div>
+          <div class="field-group">
+            <span class="field-label" data-i18n="fVoc">Vocational / Elective:</span>
+            <input type="text" class="field-input" id="inVocSubject" placeholder="Auto / Health / ICT">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <span class="field-label" data-i18n="f2">3. Class Applied For:</span>
+            <input type="text" class="field-input" id="inClass" oninput="syncCounterpart()">
+          </div>
+          <div class="field-group" style="max-width: 190px;">
+            <span class="field-label" data-i18n="fGender">Gender:</span>
+            <input type="text" class="field-input" id="inGender">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <span class="field-label" data-i18n="f3">4. Date of Birth:</span>
+            <input type="text" class="field-input" id="inDob">
+          </div>
+          <div class="field-group" style="max-width: 190px;">
+            <span class="field-label" data-i18n="fBlood">Blood Group:</span>
+            <input type="text" class="field-input" id="inBlood">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <span class="field-label" data-i18n="fHeight">5. Height (cm):</span>
+            <input type="text" class="field-input" id="inHeight">
+          </div>
+          <div class="field-group" style="max-width: 190px;">
+            <span class="field-label" data-i18n="fWeight">Weight (kg):</span>
+            <input type="text" class="field-input" id="inWeight">
+          </div>
+        </div>
+      </div>
+
+      <div class="photo-box" onclick="document.getElementById('studentPhotoInput').click()" id="photoContainer">
+        <span data-i18n="photoText">Paste Passport<br>Size Photo<br>Here</span>
+      </div>
+      <input type="file" id="studentPhotoInput" accept="image/*" style="display:none" onchange="uploadStudentPhoto(event)">
+    </div>
+
+    <div class="field-row">
+      <div class="field-group">
+        <span class="field-label" data-i18n="f4">6. Father's Name:</span>
+        <input type="text" class="field-input" id="inFather" oninput="syncCounterpart()">
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field-group">
+        <span class="field-label" data-i18n="fFatherEdu">Father's Educational Qualification:</span>
+        <input type="text" class="field-input" id="inFatherEdu">
+      </div>
+      <div class="field-group" style="max-width: 230px;">
+        <span class="field-label" data-i18n="fFatherOcc">Father's Occupation:</span>
+        <input type="text" class="field-input" id="inFatherOcc">
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field-group">
+        <span class="field-label" data-i18n="f5">7. Mother's Name:</span>
+        <input type="text" class="field-input" id="inMother">
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field-group">
+        <span class="field-label" data-i18n="f6">8. Guardian's Name & Relation:</span>
+        <input type="text" class="field-input" id="inGuardian">
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field-group">
+        <span class="field-label" data-i18n="f7">9. Category (Gen/SC/ST/OBC):</span>
+        <input type="text" class="field-input" id="inCategory">
+      </div>
+      <div class="field-group">
+        <span class="field-label" data-i18n="fPh">PH Certificate:</span>
+        <input type="text" class="field-input" id="inPhCertificate" placeholder="Yes / No">
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field-group">
+        <span class="field-label" data-i18n="fReligion">10. Religion:</span>
+        <input type="text" class="field-input" id="inReligion">
+      </div>
+      <div class="field-group">
+        <span class="field-label" data-i18n="fMobile">Mobile No:</span>
+        <input type="text" class="field-input" id="inMobile">
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field-group">
+        <span class="field-label" data-i18n="f8">11. Aadhaar Number:</span>
+        <input type="text" class="field-input" id="inAadhaar">
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field-group">
+        <span class="field-label" data-i18n="f9">12. Permanent Address:</span>
+        <input type="text" class="field-input" id="inAddress1">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-group">
+        <input type="text" class="field-input" id="inAddress2">
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field-group">
+        <span class="field-label" data-i18n="f10">13. Previous School Name:</span>
+        <input type="text" class="field-input" id="inPrevSchool">
+      </div>
+      <div class="field-group" style="max-width: 220px;">
+        <span class="field-label" data-i18n="f11">14. Last Exam & %:</span>
+        <input type="text" class="field-input" id="inLastExam">
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field-group" style="flex: 1.2;">
+        <span class="field-label" data-i18n="fBank">15. Student's Bank Name:</span>
+        <input type="text" class="field-input" id="inBankName">
+      </div>
+      <div class="field-group" style="flex: 0.8;">
+        <span class="field-label" data-i18n="fBranch">Branch:</span>
+        <input type="text" class="field-input" id="inBankBranch">
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field-group" style="flex: 1.2;">
+        <span class="field-label" data-i18n="fAccNo">Bank A/C No.:</span>
+        <input type="text" class="field-input" id="inBankAcc">
+      </div>
+      <div class="field-group" style="flex: 0.8;">
+        <span class="field-label" data-i18n="fIfsc">IFSC Code:</span>
+        <input type="text" class="field-input" id="inBankIfsc">
+      </div>
+    </div>
+
+    <div class="docs-box">
+      <div class="docs-title" data-i18n="docsTitle">Documents Required at the Time of Submission (Self-Attested Xerox):</div>
+      <ul class="docs-list">
+        <li data-i18n="doc1">☐ 2 Copies Recent Passport Size Photo</li>
+        <li data-i18n="doc2">☐ Birth Certificate (Original & Xerox)</li>
+        <li data-i18n="doc3">☐ Student's Aadhaar Card Xerox</li>
+        <li data-i18n="doc4">☐ Transfer Certificate (TC) / Banglar Shiksha TC</li>
+        <li data-i18n="doc5">☐ Last Exam Marksheet / Progress Report</li>
+        <li data-i18n="doc6">☐ Caste Certificate (SC/ST/OBC, if applicable)</li>
+        <li data-i18n="doc7">☐ Student's Bank Passbook Xerox</li>
+        <li data-i18n="docPh">☐ PH / Physical Handicap Certificate (if applicable)</li>
+      </ul>
+    </div>
+
+    <div class="rules-box">
+      <div class="rules-title" data-i18n="rulesTitle">Important Rules & Code of Conduct for Students:</div>
+      <div class="rules-text" data-i18n="rulesText">
+        1. Minimum 75% attendance and proper school uniform are mandatory. 2. Bringing mobile phones or electronic gadgets to school is strictly prohibited. 3. Maintaining discipline, cleanliness, and respecting teachers is compulsory; any misconduct will lead to disciplinary action.
+      </div>
+      <div class="declaration" data-i18n="declaration">
+        Declaration: We (Student & Guardian) have read and agree to abide by all the above rules of the school, and hereby declare that all information provided in this form is true and correct.
+      </div>
+    </div>
+
+    <div class="signatures">
+      <div class="sig-line" data-i18n="sigStudent">Signature of Student</div>
+      <div class="sig-line" data-i18n="sigGuardian">Signature of Guardian</div>
+      <div class="sig-line" data-i18n="sigHM">Signature of Headmaster / TIC</div>
+    </div>
+
+    <div class="office-strip">
+      <span class="office-tag" data-i18n="officeUse">FOR OFFICE USE ONLY</span>
+      <div class="field-group">
+        <span class="field-label" style="font-size:10.2px;" data-i18n="admNo">Adm. No:</span>
+        <input type="text" class="field-input" style="font-size:10.2px;">
+      </div>
+      <div class="field-group">
+        <span class="field-label" style="font-size:10.2px;" data-i18n="rollNo">Roll No:</span>
+        <input type="text" class="field-input" style="font-size:10.2px;">
+      </div>
+      <div class="field-group">
+        <span class="field-label" style="font-size:10.2px;" data-i18n="sec">Section:</span>
+        <input type="text" class="field-input" style="font-size:10.2px;">
+      </div>
+    </div>
+  </div>
+
+  <div class="cut-line"><span>✂️ CUT HERE ✂️</span></div>
+
+  <div class="counterpart-box">
+    <div class="cp-header">
+      <div>
+        <div class="cp-title" data-i18n="cpTitle">BALI GRAMIN HIGH SCHOOL (H.S) - ACKNOWLEDGEMENT SLIP (2027)</div>
+        <div class="cp-address" data-i18n="schoolAddress">Bali Palpara, Bali Gokulpur, Murshidabad, Pin - 742302</div>
+      </div>
+      <div class="form-meta">
+        <div class="form-no-label" data-i18n="formNoLabel">FORM NO:</div>
+        <div class="form-no-box" id="cpFormNo">BGHS-2027-0001</div>
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field-group">
+        <span class="field-label" data-i18n="cpName">Student Name:</span>
+        <input type="text" class="field-input" id="cpInName" readonly>
+      </div>
+      <div class="field-group" style="max-width: 150px;">
+        <span class="field-label" data-i18n="cpClass">Class:</span>
+        <input type="text" class="field-input" id="cpInClass" readonly>
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field-group">
+        <span class="field-label" data-i18n="cpFather">Father's Name:</span>
+        <input type="text" class="field-input" id="cpInFather" readonly>
+      </div>
+      <div class="field-group" style="max-width: 150px;">
+        <span class="field-label" data-i18n="dateLabel">Date:</span>
+        <input type="text" class="field-input" id="cpDate" readonly>
+      </div>
+    </div>
+
+    <div class="cp-dates-strip">
+      <div class="field-group">
+        <span class="field-label" style="font-size:10.5px;" data-i18n="subDate">Form Submission Date:</span>
+        <input type="text" class="field-input" id="inSubDate" style="font-size:10.5px;">
+      </div>
+      <div class="field-group">
+        <span class="field-label" style="font-size:10.5px;" data-i18n="admDate">Admission Date:</span>
+        <input type="text" class="field-input" id="inAdmDate" style="font-size:10.5px;">
+      </div>
+    </div>
+
+    <div class="cp-footer">
+      <div class="cp-note" data-i18n="cpNote">* Please bring this slip at the time of Form Submission / Admission.</div>
+      <div class="sig-line" data-i18n="sigReceive">Receiving Signature & Stamp</div>
+    </div>
+  </div>
+
+</div>
+
+<div id="bulkPrintContainer"></div>
+
+<script>
+  const translations = {
+    en: {
+      schoolName: "BALI GRAMIN HIGH SCHOOL (H.S)",
+      schoolAddress: "Bali Palpara, Bali Gokulpur, Murshidabad, Pin - 742302",
+      schoolEmail: "Email: bghs090@gmail.com",
+      formTitle: "ADMISSION FORM (SESSION: 2027)",
+      formNoLabel: "FORM NO:",
+      dateLabel: "Date:",
+      photoText: "Paste Passport<br>Size Photo<br>Here",
+      f1: "1. Student's Full Name:",
+      fPen: "2. PEN No.:",
+      fVoc: "Vocational / Elective:",
+      f2: "3. Class Applied For:",
+      fGender: "Gender:",
+      f3: "4. Date of Birth:",
+      fBlood: "Blood Group:",
+      fHeight: "5. Height (cm):",
+      fWeight: "Weight (kg):",
+      f4: "6. Father's Name:",
+      fFatherEdu: "Father's Educational Qualification:",
+      fFatherOcc: "Father's Occupation:",
+      f5: "7. Mother's Name:",
+      f6: "8. Guardian's Name & Relation:",
+      f7: "9. Category (Gen/SC/ST/OBC):",
+      fPh: "PH Certificate:",
+      fReligion: "10. Religion:",
+      fMobile: "Mobile No:",
+      f8: "11. Aadhaar Number:",
+      f9: "12. Permanent Address:",
+      f10: "13. Previous School Name:",
+      f11: "14. Last Exam & %:",
+      fBank: "15. Student's Bank Name:",
+      fBranch: "Branch:",
+      fAccNo: "Bank A/C No.:",
+      fIfsc: "IFSC Code:",
+      docsTitle: "Documents Required at the Time of Submission (Self-Attested Xerox):",
+      doc1: "☐ 2 Copies Recent Passport Size Photo",
+      doc2: "☐ Birth Certificate (Original & Xerox)",
+      doc3: "☐ Student's Aadhaar Card Xerox",
+      doc4: "☐ Transfer Certificate (TC) / Banglar Shiksha TC",
+      doc5: "☐ Last Exam Marksheet / Progress Report",
+      doc6: "☐ Caste Certificate (SC/ST/OBC, if applicable)",
+      doc7: "☐ Student's Bank Passbook Xerox",
+      docPh: "☐ PH / Physical Handicap Certificate (if applicable)",
+      rulesTitle: "Important Rules & Code of Conduct for Students:",
+      rulesText: "1. Minimum 75% attendance and proper school uniform are mandatory. 2. Bringing mobile phones or electronic gadgets to school is strictly prohibited. 3. Maintaining discipline, cleanliness, and respecting teachers is compulsory; any misconduct will lead to disciplinary action.",
+      declaration: "Declaration: We (Student & Guardian) have read and agree to abide by all the above rules of the school, and hereby declare that all information provided in this form is true and correct.",
+      sigStudent: "Signature of Student",
+      sigGuardian: "Signature of Guardian",
+      sigHM: "Signature of Headmaster / TIC",
+      officeUse: "FOR OFFICE USE ONLY",
+      admNo: "Adm. No:",
+      rollNo: "Roll No:",
+      sec: "Section:",
+      cpTitle: "BALI GRAMIN HIGH SCHOOL (H.S) - ACKNOWLEDGEMENT SLIP (2027)",
+      cpName: "Student Name:",
+      cpClass: "Class:",
+      cpFather: "Father's Name:",
+      subDate: "Form Submission Date:",
+      admDate: "Admission Date:",
+      cpNote: "* Please bring this slip at the time of Form Submission / Admission.",
+      sigReceive: "Receiving Signature & Stamp"
+    },
+    bn: {
+      schoolName: "বালি গ্রামীণ হাই স্কুল (উঃ মাঃ)",
+      schoolAddress: "বালি পালপাড়া, বালি গোকুলপুর, মুর্শিদাবাদ, পিন - ৭৪২৩০২",
+      schoolEmail: "ইমেল: bghs090@gmail.com",
+      formTitle: "ভর্তির আবেদনপত্র (শিক্ষাবর্ষ: ২০২৭)",
+      formNoLabel: "ফর্ম নং:",
+      dateLabel: "তারিখ:",
+      photoText: "পাসপোর্ট সাইজ<br>ছবি এখানে<br>আঁটুন",
+      f1: "১. ছাত্র/ছাত্রীর সম্পূর্ণ নাম:",
+      fPen: "২. PEN নং:",
+      fVoc: "কারিগরি / ঐচ্ছিক বিষয়:",
+      f2: "৩. যে শ্রেণীতে ভর্তি হতে ইচ্ছুক:",
+      fGender: "লিঙ্গ:",
+      f3: "৪. জন্ম তারিখ:",
+      fBlood: "রক্তের গ্রুপ:",
+      fHeight: "৫. উচ্চতা (সেমি):",
+      fWeight: "ওজন (কেজি):",
+      f4: "৬. পিতার নাম:",
+      fFatherEdu: "পিতার শিক্ষাগত যোগ্যতা:",
+      fFatherOcc: "পিতার পেশা:",
+      f5: "৭. মাতার নাম:",
+      f6: "৮. অভিভাবকের নাম ও সম্পর্ক:",
+      f7: "৯. জাতি (Gen/SC/ST/OBC):",
+      fPh: "প্রতিবন্ধী সার্টিফিকেট:",
+      fReligion: "১০. ধর্ম:",
+      fMobile: "মোবাইল নং:",
+      f8: "১১. আধার নম্বর:",
+      f9: "১২. স্থায়ী ঠিকানা:",
+      f10: "১৩. পূর্ববর্তী বিদ্যালয়ের নাম:",
+      f11: "১৪. শেষ পরীক্ষা ও (%):",
+      fBank: "১৫. ছাত্র/ছাত্রীর ব্যাংকের নাম:",
+      fBranch: "শাখা:",
+      fAccNo: "ব্যাংক অ্যাকাউন্ট নং:",
+      fIfsc: "IFSC কোড:",
+      docsTitle: "ফর্ম জমা দেওয়ার সময় প্রয়োজনীয় নথিপত্র (স্ব-প্রত্যয়িত জেরক্স):",
+      doc1: "☐ ২ কপি সাম্প্রতিক পাসপোর্ট সাইজ ছবি",
+      doc2: "☐ জন্ম শংসাপত্র (আসল ও জেরক্স)",
+      doc3: "☐ ছাত্র/ছাত্রীর আধার কার্ডের জেরক্স",
+      doc4: "☐ ট্রান্সফার সার্টিফিকেট (TC) / বাংলার শিক্ষা TC",
+      doc5: "☐ শেষ পরীক্ষার মার্কশিট / রেজাল্ট",
+      doc6: "☐ জাতিগত শংসাপত্র (SC/ST/OBC - প্রযোজ্য ক্ষেত্রে)",
+      doc7: "☐ ব্যাংক পাসবুকের প্রথম পাতার জেরক্স",
+      docPh: "☐ প্রতিবন্ধী / শারীরিক প্রতিবন্ধকতার সার্টিফিকেট (প্রযোজ্য ক্ষেত্রে)",
+      rulesTitle: "ছাত্র-ছাত্রীদের জন্য জরুরি নিয়মাবলী ও সতর্কবার্তা:",
+      rulesText: "১. বিদ্যালয়ে নিয়মিত উপস্থিতি (ন্যূনতম ৭৫%) ও নির্দিষ্ট স্কুল ইউনিফর্ম পরা বাধ্যতামূলক। ২. বিদ্যালয়ে মোবাইল ফোন বা কোনো ইলেকট্রনিক গ্যাজেট আনা সম্পূর্ণ নিষিদ্ধ। ৩. বিদ্যালয়ের শৃঙ্খলা ও পরিচ্ছন্নতা বজায় রাখা এবং শিক্ষকদের সম্মান করা আবশ্যক; অসদাচরণের জন্য শাস্তিমূলক ব্যবস্থা নেওয়া হবে।",
+      declaration: "ঘোষণাপত্র: আমরা (ছাত্র/ছাত্রী ও অভিভাবক) বিদ্যালয়ের উপরের সমস্ত নিয়মাবলী মেনে চলতে বাধ্য থাকব এবং এতদ্বারা ঘোষণা করছি যে, প্রদত্ত সমস্ত তথ্য সম্পূর্ণ সত্য ও সঠিক।",
+      sigStudent: "ছাত্র/ছাত্রীর স্বাক্ষর",
+      sigGuardian: "অভিভাবকের স্বাক্ষর",
+      sigHM: "প্রধান শিক্ষক / ভারপ্রাপ্ত শিক্ষকের স্বাক্ষর",
+      officeUse: "কেবলমাত্র অফিসের ব্যবহারের জন্য",
+      admNo: "ভর্তি নং:",
+      rollNo: "রোল নং:",
+      sec: "বিভাগ:",
+      cpTitle: "বালি গ্রামীণ হাই স্কুল (উঃ মাঃ) - প্রাপ্তি স্বীকার পত্র (২০২৭)",
+      cpName: "ছাত্র/ছাত্রীর নাম:",
+      cpClass: "শ্রেণী:",
+      cpFather: "পিতার নাম:",
+      subDate: "ফর্ম জমা দেওয়ার তারিখ:",
+      admDate: "ভর্তির তারিখ:",
+      cpNote: "* ফর্ম জমা দেওয়া ও ভর্তির সময় এই স্লিপটি অবশ্যই সাথে আনবেন।",
+      sigReceive: "গ্রহণকারীর স্বাক্ষর ও সিলমোহর"
+    }
+  };
+
+  let currentLang = localStorage.getItem("bghs2027_lang") || "en";
+  let formCounter = parseInt(localStorage.getItem("bghs2027_form_counter") || "1", 10);
+  let records = JSON.parse(localStorage.getItem("bghs2027_records") || "[]");
+  let editMode = false;
+
+  function init() {
+    updateFormNumberDisplay();
+    applyLanguage(currentLang);
+    loadSavedLogo();
+    document.getElementById("recordCount").innerText = records.length;
+  }
+
+  function formatFormNo(num) {
+    return "BGHS-2027-" + String(num).padStart(4, "0");
+  }
+
+  function updateFormNumberDisplay() {
+    const fNo = formatFormNo(formCounter);
+    document.getElementById("mainFormNo").innerText = fNo;
+    document.getElementById("cpFormNo").innerText = fNo;
+  }
+
+  function toggleLanguage() {
+    currentLang = currentLang === "en" ? "bn" : "en";
+    localStorage.setItem("bghs2027_lang", currentLang);
+    applyLanguage(currentLang);
+  }
+
+  function applyLanguage(lang) {
+    document.body.classList.toggle("lang-bn", lang === "bn");
+    const dict = translations[lang];
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const key = el.getAttribute("data-i18n");
+      if (dict[key]) el.innerHTML = dict[key];
+    });
+    document.getElementById("langBtn").innerText =
+      lang === "en" ? "বাংলায় দেখুন (Switch to Bangla)" : "View in English (ইংরেজিতে দেখুন)";
+  }
+
+  function syncCounterpart() {
+    document.getElementById("cpInName").value = document.getElementById("inName").value;
+    document.getElementById("cpInClass").value = document.getElementById("inClass").value;
+    document.getElementById("cpInFather").value = document.getElementById("inFather").value;
+    document.getElementById("cpDate").value = document.getElementById("inDate").value;
+  }
+
+  function collectFormData() {
+    return {
+      formNo: formatFormNo(formCounter),
+      language: currentLang.toUpperCase(),
+      date: document.getElementById("inDate").value,
+      name: document.getElementById("inName").value,
+      penNo: document.getElementById("inPenNo").value,
+      vocSubject: document.getElementById("inVocSubject").value,
+      className: document.getElementById("inClass").value,
+      gender: document.getElementById("inGender").value,
+      dob: document.getElementById("inDob").value,
+      blood: document.getElementById("inBlood").value,
+      height: document.getElementById("inHeight").value,
+      weight: document.getElementById("inWeight").value,
+      father: document.getElementById("inFather").value,
+      fatherEdu: document.getElementById("inFatherEdu").value,
+      fatherOcc: document.getElementById("inFatherOcc").value,
+      mother: document.getElementById("inMother").value,
+      guardian: document.getElementById("inGuardian").value,
+      category: document.getElementById("inCategory").value,
+      phCertificate: document.getElementById("inPhCertificate").value,
+      religion: document.getElementById("inReligion").value,
+      aadhaar: document.getElementById("inAadhaar").value,
+      mobile: document.getElementById("inMobile").value,
+      address: (document.getElementById("inAddress1").value + " " + document.getElementById("inAddress2").value).trim(),
+      prevSchool: document.getElementById("inPrevSchool").value,
+      lastExam: document.getElementById("inLastExam").value,
+      bankName: document.getElementById("inBankName").value,
+      bankBranch: document.getElementById("inBankBranch").value,
+      bankAcc: document.getElementById("inBankAcc").value,
+      bankIfsc: document.getElementById("inBankIfsc").value
+    };
+  }
+
+  function saveRecordOnly() {
+    const rec = collectFormData();
+    if (!rec.name.trim()) {
+      alert("দয়া করে অন্তত ছাত্র/ছাত্রীর নাম লিখুন!");
+      return;
+    }
+    records.push(rec);
+    localStorage.setItem("bghs2027_records", JSON.stringify(records));
+    document.getElementById("recordCount").innerText = records.length;
+
+    formCounter++;
+    localStorage.setItem("bghs2027_form_counter", formCounter);
+    updateFormNumberDisplay();
+    alert("✔ ফর্ম নং " + rec.formNo + " সফলভাবে সেভ হয়েছে!");
+    clearForm();
+  }
+
+  function printAndNext() {
+    const rec = collectFormData();
+    window.print();
+
+    records.push(rec);
+    localStorage.setItem("bghs2027_records", JSON.stringify(records));
+    document.getElementById("recordCount").innerText = records.length;
+
+    formCounter++;
+    localStorage.setItem("bghs2027_form_counter", formCounter);
+    updateFormNumberDisplay();
+    clearForm();
+  }
+
+  function bulkPrintForms() {
+    const input = prompt("কয়টি ফর্ম একসাথে প্রিন্ট বা PDF করতে চান? (যেমন: 10, 20, 50)", "10");
+    if (input === null) return;
+    const count = parseInt(input, 10);
+    if (isNaN(count) || count < 1 || count > 200) {
+      alert("দয়া করে ১ থেকে ২০০-এর মধ্যে একটি সংখ্যা দিন!");
+      return;
+    }
+
+    const container = document.getElementById("bulkPrintContainer");
+    const template = document.getElementById("singleFormPage");
+    container.innerHTML = "";
+
+    const fixedDate = document.getElementById("inDate").value;
+    const fixedClass = document.getElementById("inClass").value;
+    const fixedSubDate = document.getElementById("inSubDate").value;
+    const fixedAdmDate = document.getElementById("inAdmDate").value;
+
+    for (let i = 0; i < count; i++) {
+      const clone = template.cloneNode(true);
+      const currentNo = formatFormNo(formCounter + i);
+
+      clone.querySelector("#mainFormNo").innerText = currentNo;
+      clone.querySelector("#cpFormNo").innerText = currentNo;
+
+      clone.querySelectorAll("input").forEach(inp => {
+        if (inp.id === "inDate" || inp.id === "cpDate") inp.value = fixedDate;
+        else if (inp.id === "inClass" || inp.id === "cpInClass") inp.value = fixedClass;
+        else if (inp.id === "inSubDate") inp.value = fixedSubDate;
+        else if (inp.id === "inAdmDate") inp.value = fixedAdmDate;
+        else inp.value = "";
+      });
+
+      const photoBox = clone.querySelector("#photoContainer");
+      if (photoBox) {
+        photoBox.innerHTML = `<span>${translations[currentLang].photoText}</span>`;
+      }
+
+      clone.querySelectorAll("[id]").forEach(el => el.removeAttribute("id"));
+      clone.removeAttribute("id");
+
+      if (i < count - 1) {
+        clone.classList.add("bulk-page-break");
+      }
+
+      container.appendChild(clone);
+    }
+
+    document.body.classList.add("is-bulk-printing");
+
+    const cleanupBulkPrint = () => {
+      document.body.classList.remove("is-bulk-printing");
+      container.innerHTML = "";
+      formCounter += count;
+      localStorage.setItem("bghs2027_form_counter", formCounter);
+      updateFormNumberDisplay();
+      window.removeEventListener("afterprint", cleanupBulkPrint);
+    };
+
+    window.addEventListener("afterprint", cleanupBulkPrint);
+    window.print();
+  }
+
+  function clearForm() {
+    document.querySelectorAll("#singleFormPage .field-input, #singleFormPage .date-input").forEach(inp => {
+      if (inp.id !== "inSubDate" && inp.id !== "inAdmDate") inp.value = "";
+    });
+    document.getElementById("photoContainer").innerHTML =
+      `<span data-i18n="photoText">${translations[currentLang].photoText}</span>`;
+  }
+
+  function uploadLogo(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      localStorage.setItem("bghs_logo", e.target.result);
+      loadSavedLogo();
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function loadSavedLogo() {
+    const saved = localStorage.getItem("bghs_logo");
+    if (saved) {
+      document.getElementById("logoContainer").innerHTML = `<img src="${saved}" alt="School Logo">`;
+    }
+  }
+
+  function uploadStudentPhoto(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      document.getElementById("photoContainer").innerHTML = `<img src="${e.target.result}" alt="Student Photo">`;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function toggleEditMode() {
+    editMode = !editMode;
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      el.contentEditable = editMode;
+      el.style.outline = editMode ? "1px dashed #3b82f6" : "none";
+    });
+    document.getElementById("editBtn").innerText = editMode ? "✏️ Edit Labels: ON" : "✏️ Edit Labels: OFF";
+  }
+
+  function setCustomFormNo() {
+    const val = prompt("নতুন Form Number কত থেকে শুরু করতে চান? (যেমন: 1 বা 101)", formCounter);
+    if (val !== null && !isNaN(parseInt(val, 10)) && parseInt(val, 10) > 0) {
+      formCounter = parseInt(val, 10);
+      localStorage.setItem("bghs2027_form_counter", formCounter);
+      updateFormNumberDisplay();
+    }
+  }
+
+  function exportToCSV() {
+    if (records.length === 0) {
+      alert("এখনো কোনো ফর্ম রেকর্ড সেভ হয়নি!");
+      return;
+    }
+    const headers = [
+      "Form No", "Language", "Date", "Student Name", "PEN No", "Vocational Subject", "Class", "Gender",
+      "DOB", "Blood Group", "Height (cm)", "Weight (kg)", "Father Name", "Father Educational Qualification",
+      "Father Occupation", "Mother Name", "Guardian", "Category", "PH Certificate", "Religion", "Aadhaar",
+      "Mobile", "Address", "Previous School", "Last Exam & %",
+      "Bank Name", "Branch", "Account No", "IFSC Code"
+    ];
+    const rows = records.map(r => [
+      r.formNo, r.language, r.date, r.name, r.penNo, r.vocSubject, r.className, r.gender,
+      r.dob, r.blood, r.height, r.weight, r.father, r.fatherEdu,
+      r.fatherOcc, r.mother, r.guardian, r.category, r.phCertificate, r.religion, r.aadhaar,
+      r.mobile, r.address, r.prevSchool, r.lastExam,
+      r.bankName, r.bankBranch, r.bankAcc, r.bankIfsc
+    ].map(v => `"${(v || "").replace(/"/g, '""')}"`).join(","));
+
+    const csvContent = "\uFEFF" + headers.join(",") + "\n" + rows.join("\n");
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "BGHS_2027_Admission_Records.csv";
+    link.click();
+  }
+
+  init();
+</script>
+</body>
+</html>
