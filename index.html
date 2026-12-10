@@ -1,0 +1,2395 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BALI GRAMIN HIGH SCHOOL (H S) | Official Website</title>
+    
+    <!-- Google Fonts for Crisp Bengali & English Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- SheetJS for Kanyashree Excel/CSV Upload -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Early Image Fallback Handlers -->
+    <script>
+        function handleLogoError(img) {
+            if (!img) return;
+            if (img.src.endsWith('logo.png')) {
+                img.src = 'logo.jpg';
+            } else if (img.src.endsWith('logo.jpg')) {
+                img.src = 'logo.jpeg';
+            } else {
+                img.style.display = 'none';
+                var placeholder = document.getElementById('logo-placeholder-text');
+                if (placeholder) placeholder.style.display = 'block';
+            }
+        }
+
+        function handleIctPhotoError(img) {
+            if (!img) return;
+            var step = parseInt(img.getAttribute('data-err-step') || '0', 10);
+            img.setAttribute('data-err-step', step + 1);
+            if (step === 0) {
+                img.src = 'ict computer.png';
+            } else if (step === 1) {
+                img.src = 'ict computer.jpeg';
+            } else if (step === 2) {
+                img.src = 'ict_computer.jpg';
+            } else if (step === 3) {
+                img.src = 'ict_computer.png';
+            } else {
+                img.onerror = null;
+                img.src = 'https://images.pexels.com/photos/8617843/pexels-photo-8617843.jpeg?auto=compress&cs=tinysrgb&w=1000';
+            }
+        }
+    </script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        bengali: ['"Noto Sans Bengali"', '"Hind Siliguri"', 'sans-serif'],
+                        poppins: ['"Poppins"', '"Noto Sans Bengali"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            font-family: 'Noto Sans Bengali', 'Hind Siliguri', sans-serif;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #eef2ff 0%, #fdf4ff 35%, #fffbeb 70%, #ecfeff 100%);
+            background-attachment: fixed;
+            color: #1e293b;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+
+        /* Glossy 3D Buttons with Top Glass Highlight & Hover Shine */
+        .btn-3d {
+            position: relative;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 22px;
+            font-size: 15px;
+            font-weight: 700;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            cursor: pointer;
+            transition: all 0.18s ease;
+            text-align: center;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+        }
+        .btn-3d::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 52%;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.06) 100%);
+            border-radius: 11px 11px 50% 50% / 11px 11px 10px 10px;
+            pointer-events: none;
+        }
+        .btn-3d::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -75%;
+            width: 50%;
+            height: 200%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+            transform: skewX(-22deg);
+            transition: left 0.55s ease;
+            pointer-events: none;
+        }
+        .btn-3d:hover {
+            filter: brightness(1.07);
+            transform: translateY(-1px);
+        }
+        .btn-3d:hover::after {
+            left: 135%;
+        }
+        .btn-3d:active {
+            transform: translateY(3px);
+            filter: brightness(0.96);
+        }
+
+        .btn-orange {
+            background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 48%, #d97706 100%);
+            box-shadow: 0 4px 0 #92400e, 0 8px 18px rgba(245, 158, 11, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+        }
+        .btn-orange:active { box-shadow: 0 1px 0 #92400e; }
+
+        .btn-pink {
+            background: linear-gradient(180deg, #f472b6 0%, #ec4899 48%, #be185d 100%);
+            box-shadow: 0 4px 0 #831843, 0 8px 18px rgba(236, 72, 153, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+        }
+        .btn-pink:active { box-shadow: 0 1px 0 #831843; }
+
+        .btn-green {
+            background: linear-gradient(180deg, #34d399 0%, #10b981 48%, #047857 100%);
+            box-shadow: 0 4px 0 #064e3b, 0 7px 16px rgba(16, 185, 129, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+        }
+        .btn-green:active { box-shadow: 0 1px 0 #064e3b; }
+
+        .btn-blue {
+            background: linear-gradient(180deg, #60a5fa 0%, #2563eb 48%, #1d4ed8 100%);
+            box-shadow: 0 4px 0 #1e3a8a, 0 8px 18px rgba(37, 99, 235, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+        }
+        .btn-blue:active { box-shadow: 0 1px 0 #1e3a8a; }
+
+        .btn-purple {
+            background: linear-gradient(180deg, #a78bfa 0%, #8b5cf6 48%, #6d28d9 100%);
+            box-shadow: 0 4px 0 #4c1d95, 0 7px 16px rgba(139, 92, 246, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+        }
+        .btn-purple:active { box-shadow: 0 1px 0 #4c1d95; }
+
+        /* Crisp, High-Readability 3D School Title (No Blur or Skew) */
+        .school-title-3d {
+            font-family: 'Poppins', 'Noto Sans Bengali', sans-serif;
+            font-weight: 900;
+            color: #fde047;
+            letter-spacing: 0.04em;
+            -webkit-text-stroke: 0.6px rgba(120, 53, 15, 0.65);
+            text-shadow:
+                0 2px 0 #b45309,
+                0 4px 0 #78350f,
+                0 6px 3px rgba(0, 0, 0, 0.75);
+            display: inline-block;
+        }
+
+        /* Colorful Section Heading Gradients */
+        .colorful-heading-blue {
+            background: linear-gradient(90deg, #1e3a8a, #2563eb, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .colorful-heading-sunset {
+            background: linear-gradient(90deg, #be123c, #ea580c, #d97706);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Glossy Navigation Tabs */
+        .nav-pill {
+            position: relative;
+            overflow: hidden;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 14px;
+            padding: 8px 14px;
+            border-radius: 10px;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(180deg, rgba(51, 65, 85, 0.85) 0%, rgba(15, 23, 42, 0.9) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 2px 5px rgba(0, 0, 0, 0.35);
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .nav-pill:hover, .nav-pill.active-tab {
+            background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 50%, #ea580c 100%);
+            color: #ffffff;
+            transform: translateY(-1px);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 4px 14px rgba(245, 158, 11, 0.5);
+            border-color: #fde047;
+        }
+        .nav-pill.kanyashree-nav {
+            background: linear-gradient(180deg, #f472b6 0%, #ec4899 50%, #be185d 100%);
+            border-color: rgba(255, 255, 255, 0.35);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 3px 10px rgba(236, 72, 153, 0.4);
+        }
+        .nav-pill.admission-nav {
+            background: linear-gradient(180deg, #34d399 0%, #10b981 50%, #059669 100%);
+            border-color: rgba(255, 255, 255, 0.35);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 3px 10px rgba(16, 185, 129, 0.4);
+        }
+
+        /* Live Scrolling Ticker */
+        @keyframes scrollTicker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+        .ticker-content {
+            display: inline-block;
+            padding-left: 100%;
+            white-space: nowrap;
+            animation: scrollTicker 32s linear infinite;
+        }
+        .ticker-wrapper:hover .ticker-content {
+            animation-play-state: paused;
+        }
+
+        /* Page Transitions */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.35s ease;
+        }
+        .page-section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Kanyashree Photo Framing (Prevent Head Cut) */
+        .kanyashree-photo-card img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            object-position: center 0%;
+        }
+
+        /* Excel Table Styling */
+        .excel-table-wrapper table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            background: white;
+        }
+        .excel-table-wrapper th {
+            background: #db2777;
+            color: white;
+            padding: 10px;
+            text-align: left;
+            font-weight: 700;
+        }
+        .excel-table-wrapper td {
+            padding: 9px 10px;
+            border-bottom: 1px solid #fce7f3;
+        }
+
+        /* Print Media Styles for Exam Routine & Holiday List */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #print-target, #print-target * {
+                visibility: visible;
+            }
+            #print-target {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: white !important;
+                color: black !important;
+                padding: 16px;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Custom Toast Notification (Replaces alert()) -->
+    <div id="toast-notification" class="fixed top-5 right-5 z-[9999] hidden transition-all duration-300">
+        <div class="bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border-2 border-amber-400 flex items-center gap-3 max-w-sm">
+            <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-xl"></i>
+            <span id="toast-text" class="text-sm font-semibold leading-snug">তথ্য সফলভাবে আপডেট হয়েছে!</span>
+        </div>
+    </div>
+
+    <!-- Custom Confirmation Modal (Replaces confirm()) -->
+    <div id="custom-confirm-modal" class="fixed inset-0 z-[9999] hidden bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 text-center space-y-4">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900">নিশ্চিত করুন</h3>
+            <p id="confirm-modal-msg" class="text-sm text-slate-600">আপনি কি নিশ্চিতভাবে এটি মুছে ফেলতে চান?</p>
+            <div class="flex items-center justify-center gap-3 pt-2">
+                <button id="confirm-cancel-btn" class="px-5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm">না, থাকুক</button>
+                <button id="confirm-ok-btn" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow">হ্যাঁ, মুছে ফেলুন</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Secret Admin Login Modal -->
+    <div id="admin-login-modal" class="fixed inset-0 z-[9998] hidden bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border-2 border-amber-400 relative">
+            <button onclick="closeAdminLoginModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="text-center mb-5">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-900 text-amber-400 flex items-center justify-center text-2xl mb-3 shadow-lg">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h3 class="text-xl font-extrabold text-slate-900">মাস্টার অ্যাডমিন লগইন</h3>
+                <p class="text-xs text-slate-500 mt-1">BALI GRAMIN HIGH SCHOOL (H S) কন্ট্রোল প্যানেল</p>
+            </div>
+            <form onsubmit="submitAdminLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">অ্যাডমিন পাসওয়ার্ড দিন:</label>
+                    <input type="password" id="admin-pass-field" required placeholder="পাসওয়ার্ড লিখুন..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-indigo-700 focus:ring-2 focus:ring-indigo-100 outline-none text-sm">
+                </div>
+                <p id="admin-login-err" class="hidden text-xs text-rose-600 font-bold">❌ ভুল পাসওয়ার্ড! সঠিক পাসওয়ার্ড দিন।</p>
+                <button type="submit" class="w-full btn-3d btn-blue">
+                    <i class="fa-solid fa-right-to-bracket"></i> লগইন করুন
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Floating Admin Active Bar (Only Visible When Logged In) -->
+    <div id="floating-admin-bar" class="hidden fixed bottom-4 right-4 left-4 md:left-auto z-50 bg-slate-900/95 backdrop-blur-md text-white px-4 py-3 rounded-2xl shadow-2xl border-2 border-amber-400 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-emerald-400 animate-ping"></span>
+            <span class="text-xs sm:text-sm font-extrabold text-amber-300">অ্যাডমিন মোড চালু আছে</span>
+        </div>
+        <div class="flex items-center gap-2">
+            <a href="#admin-panel" onclick="document.getElementById('admin-panel').scrollIntoView({behavior:'smooth'})" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs px-3 py-2 rounded-xl transition">
+                <i class="fa-solid fa-sliders"></i> অ্যাডমিন প্যানেল
+            </a>
+            <button onclick="closeAdmin()" class="bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs px-3 py-2 rounded-xl transition">
+                <i class="fa-solid fa-power-off"></i> লগআউট
+            </button>
+        </div>
+    </div>
+
+    <!-- 1. TOP GOVT INFO BAR (UDISE, WBBSE Index, Phone, Email) -->
+    <div class="bg-gradient-to-r from-indigo-950 via-purple-950 to-slate-950 text-slate-200 text-xs sm:text-[13px] py-2 px-4 border-b-2 border-amber-400">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2 sm:gap-4">
+                <span class="font-bold text-amber-300"><i class="fa-solid fa-landmark"></i> Govt. Sponsored H.S. School</span>
+                <span class="bg-white/10 px-2.5 py-0.5 rounded-full">UDISE: <strong id="top-udise" class="text-amber-300">19071004203</strong></span>
+                <span class="bg-white/10 px-2.5 py-0.5 rounded-full">WBBSE Index: <strong id="top-index" class="text-emerald-300">M1-118</strong></span>
+                <span class="hidden md:inline-block bg-white/10 px-2.5 py-0.5 rounded-full">HS Code: <strong id="top-hscode" class="text-sky-300">108112</strong></span>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+                <a id="top-phone-link" href="tel:+919732512345" class="hover:text-amber-300 transition flex items-center gap-1 font-semibold text-amber-200">
+                    <i class="fa-solid fa-phone text-amber-400"></i> <span id="top-phone">+91 97325 12345</span>
+                </a>
+                <a id="top-email-link" href="mailto:baligraminhighschool@gmail.com" class="hidden sm:flex hover:text-amber-300 transition items-center gap-1 font-semibold text-sky-200">
+                    <i class="fa-solid fa-envelope text-emerald-400"></i> <span id="top-email">baligraminhighschool@gmail.com</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. HEADER & STICKY NAVIGATION (Crisp 3D Centered School Name & Centered Address) -->
+    <header class="bg-gradient-to-r from-blue-950 via-indigo-950 to-purple-950 text-white py-4 px-4 sticky top-0 z-40 shadow-xl border-b border-amber-400/40">
+        <div class="max-w-7xl mx-auto">
+            <!-- Brand Row: Center Aligned 3D School Name & Address -->
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-4">
+                <!-- Left Logo -->
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white border-4 border-amber-400 shadow-[0_0_20px_rgba(250,204,21,0.65)] flex items-center justify-center font-extrabold text-slate-900 text-xs overflow-hidden shrink-0">
+                    <span id="logo-placeholder-text" style="display:none;">BGHS</span>
+                    <img id="school-logo-img" src="logo.png" onerror="handleLogoError(this)" alt="BALI GRAMIN HIGH SCHOOL Logo" class="w-full h-full object-cover">
+                </div>
+
+                <!-- Center Aligned 3D School Name & Address -->
+                <div class="flex-1 text-center px-2">
+                    <h1 id="header-school-name" class="school-title-3d text-2xl sm:text-3xl lg:text-4xl uppercase leading-tight text-center">
+                        BALI GRAMIN HIGH SCHOOL (H S)
+                    </h1>
+                    <p id="header-school-sub" class="text-xs sm:text-sm md:text-base font-bold mt-1.5 text-center text-sky-100 drop-shadow-[0_2px_2px_rgba(0,0,0,0.8)]">
+                        <i class="fa-solid fa-location-dot text-amber-400 mr-1"></i> Bali Palpara, Bali Gokulpur, Murshidabad - 742302
+                    </p>
+                </div>
+
+                <!-- Right Quick Timings Pill Box (Office, Class, Tiffin Time) -->
+                <div class="grid grid-cols-3 gap-2 bg-white/10 backdrop-blur-xs border border-amber-300/30 p-2 rounded-2xl text-center shrink-0">
+                    <div class="px-2.5 py-1 bg-slate-900/75 rounded-xl border border-amber-400/20">
+                        <span class="block text-[10px] font-bold text-amber-300 uppercase">অফিস টাইম</span>
+                        <span id="header-office-time" class="text-xs font-bold text-white">১০:৩০ - ৪:০০</span>
+                    </div>
+                    <div class="px-2.5 py-1 bg-slate-900/75 rounded-xl border border-emerald-400/20">
+                        <span class="block text-[10px] font-bold text-emerald-300 uppercase">ক্লাস টাইম</span>
+                        <span id="header-class-time" class="text-xs font-bold text-white">১০:৪৫ - ৪:৩০</span>
+                    </div>
+                    <div class="px-2.5 py-1 bg-slate-900/75 rounded-xl border border-pink-400/20">
+                        <span class="block text-[10px] font-bold text-pink-300 uppercase">টিফিন টাইম</span>
+                        <span id="header-tiffin-time" class="text-xs font-bold text-white">১:৩০ - ২:১০</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Menu -->
+            <nav class="mt-3.5 bg-white/10 backdrop-blur-md p-2 rounded-2xl border border-white/15">
+                <ul class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+                    <li><a id="nav-home" class="nav-pill active-tab" onclick="showPage('home', this)">🏠 হোম পেজ</a></li>
+                    <li><a id="nav-staff" class="nav-pill" onclick="showPage('staff', this)">👨‍🏫 শিক্ষক ও শিক্ষাকর্মী</a></li>
+                    <li><a id="nav-holidays" class="nav-pill" onclick="showPage('holidays', this)">📅 ছুটির তালিকা ও রুটিন</a></li>
+                    <li><a id="nav-auto" class="nav-pill" onclick="showPage('sub-auto', this)">🚗 অটোমোবাইল</a></li>
+                    <li><a id="nav-health" class="nav-pill" onclick="showPage('sub-health', this)">🏥 হেলথ ও হাইজিন</a></li>
+                    <li><a id="nav-ict" class="nav-pill" onclick="showPage('sub-ict', this)">💻 আইসিটি কম্পিউটার</a></li>
+                    <li><a id="nav-kanya" class="nav-pill kanyashree-nav" onclick="showPage('kanyashree', this)">🌸 কন্যাশ্রী পোর্টাল</a></li>
+                    <li><a href="admission.html" class="nav-pill admission-nav">📝 অনলাইন অ্যাডমিশন</a></li>
+                    <li><a id="nav-gal" class="nav-pill" onclick="showPage('gallery', this)">📸 স্কুল গ্যালারি</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 3. LIVE SCROLLING NOTICE TICKER -->
+    <div class="ticker-wrapper bg-gradient-to-r from-rose-900 via-red-700 to-amber-800 text-white flex items-center overflow-hidden border-b-4 border-amber-400 h-10 w-full">
+        <div class="bg-gradient-to-r from-amber-300 to-amber-500 text-slate-950 font-extrabold px-3.5 h-full flex items-center gap-1.5 text-xs sm:text-sm shrink-0 z-10 shadow">
+            <i class="fa-solid fa-bullhorn"></i> বিজ্ঞপ্তি
+        </div>
+        <div class="flex-1 overflow-hidden relative">
+            <div class="ticker-content text-sm font-semibold text-amber-100" id="scrolling-notice-ticker">
+                <span class="mr-14 inline-block"><span class="bg-white text-red-700 text-[11px] font-extrabold px-2 py-0.5 rounded-full mr-2">NEW</span> ২০২৭ শিক্ষাবর্ষে পঞ্চম থেকে একাদশ শ্রেণিতে অনলাইন ভর্তি প্রক্রিয়া শুরু হয়েছে।</span>
+                <span class="mr-14 inline-block"><span class="bg-white text-red-700 text-[11px] font-extrabold px-2 py-0.5 rounded-full mr-2">EXAM</span> প্রথম পর্যায়ক্রমিক মূল্যায়ন (1st Summative Exam) ও টেস্ট পরীক্ষার রুটিন প্রকাশিত হয়েছে।</span>
+                <span class="mr-14 inline-block"><span class="bg-white text-red-700 text-[11px] font-extrabold px-2 py-0.5 rounded-full mr-2">OFFICE</span> ভর্তি, কন্যাশ্রী বা যেকোনো তথ্যের জন্য বিদ্যালয়ের অফিস চলাকালীন সরাসরি অফিসে যোগাযোগ করুন।</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== PAGE 1: HOME PAGE ==================== -->
+    <div id="page-home" class="page-section active">
+        
+        <!-- Hero Section -->
+        <section class="bg-gradient-to-br from-slate-950 via-blue-950 to-purple-950 text-white py-10 sm:py-14 px-4 border-b-4 border-amber-500">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-6 space-y-4">
+                    <span class="inline-block bg-gradient-to-r from-amber-500/30 to-pink-500/30 border border-amber-400 text-amber-300 px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold">
+                        🎓 শিক্ষার আলোয় উজ্জ্বল পথচলা • ভর্তি চলছে ২০২৭
+                    </span>
+                    <h2 id="display-hero-title" class="text-2xl sm:text-4xl font-extrabold leading-snug text-amber-200 drop-shadow-[0_2px_4px_rgba(0,0,0,0.75)]">
+                        আধুনিক শিক্ষা, শৃঙ্খলা ও কারিগরি দক্ষতায় উজ্জ্বল ভবিষ্যৎ গড়ার অঙ্গীকার
+                    </h2>
+                    <p id="display-hero-desc" class="text-slate-200 text-sm sm:text-base leading-relaxed">
+                        <strong class="text-amber-300">BALI GRAMIN HIGH SCHOOL (H S)</strong> মুর্শিদাবাদ জেলার একটি ঐতিহ্যবাহী সরকারি অনুমোদিত শিক্ষাপ্রতিষ্ঠান। সাধারণ পড়াশোনার পাশাপাশি এখানে শিক্ষার্থীদের স্বনির্ভর করে তুলতে যুক্ত হয়েছে আধুনিক <strong class="text-sky-300">অটোমোবাইল (Class IX-XII)</strong>, <strong class="text-emerald-300">হেলথ অ্যান্ড হাইজিন (Class IX-XII)</strong> এবং <strong class="text-pink-300">আইসিটি কম্পিউটার (Class V থেকে শুরু)</strong> শিক্ষা।
+                    </p>
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <a href="admission.html" class="btn-3d btn-orange">📝 অনলাইন অ্যাডমিশন ফর্ম</a>
+                        <button class="btn-3d btn-pink" onclick="showPage('kanyashree', document.getElementById('nav-kanya'))">🌸 কন্যাশ্রী পোর্টাল ও লিস্ট</button>
+                        <button class="btn-3d btn-blue" onclick="showPage('holidays', document.getElementById('nav-holidays'))">📅 ছুটির তালিকা ও রুটিন</button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6">
+                    <div class="rounded-2xl overflow-hidden border-4 border-amber-400/60 shadow-2xl bg-slate-900">
+                        <div class="h-64 sm:h-80 overflow-hidden">
+                            <img id="main-school-photo" src="school.jpg" onerror="this.onerror=null; this.src='school.png';" alt="BALI GRAMIN HIGH SCHOOL (H S)" class="w-full h-full object-cover">
+                        </div>
+                        <div class="bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-950 text-amber-300 py-2.5 px-4 text-xs sm:text-sm font-bold text-center">
+                            🏫 BALI GRAMIN HIGH SCHOOL (H S) — বিদ্যালয় প্রাঙ্গণ
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="max-w-7xl mx-auto px-4 py-8 space-y-10">
+
+            <!-- Quick School Codes & Timings Strip -->
+            <section class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+                <div class="bg-gradient-to-br from-blue-50 to-indigo-100 p-4 rounded-2xl shadow-sm border-l-4 border-blue-600">
+                    <span class="text-xs font-bold text-blue-700 block">UDISE কোড</span>
+                    <strong id="card-udise" class="text-base sm:text-lg font-extrabold text-blue-950">19071004203</strong>
+                </div>
+                <div class="bg-gradient-to-br from-emerald-50 to-teal-100 p-4 rounded-2xl shadow-sm border-l-4 border-emerald-600">
+                    <span class="text-xs font-bold text-emerald-700 block">WBBSE Index No.</span>
+                    <strong id="card-index" class="text-base sm:text-lg font-extrabold text-emerald-950">M1-118</strong>
+                </div>
+                <div class="bg-gradient-to-br from-amber-50 to-orange-100 p-4 rounded-2xl shadow-sm border-l-4 border-amber-500">
+                    <span class="text-xs font-bold text-amber-800 block">ক্লাস ও অফিস টাইম</span>
+                    <strong id="card-class-time" class="text-xs sm:text-sm font-extrabold text-amber-950">ক্লাস: ১০:৪৫ - ৪:৩০ | অফিস: ১০:৩০ - ৪:০০</strong>
+                </div>
+                <div class="bg-gradient-to-br from-pink-50 to-rose-100 p-4 rounded-2xl shadow-sm border-l-4 border-pink-600">
+                    <span class="text-xs font-bold text-pink-700 block">টিফিন টাইম (Tiffin Time)</span>
+                    <strong id="card-tiffin-time" class="text-sm sm:text-base font-extrabold text-rose-800">দুপুর ১:৩০ - ২:১০</strong>
+                </div>
+            </section>
+
+            <!-- About School & Office Contact -->
+            <section class="bg-gradient-to-br from-white via-sky-50 to-indigo-50 rounded-3xl p-6 sm:p-8 shadow-md border border-indigo-200 border-l-8 border-l-indigo-700 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-7 space-y-3">
+                    <span class="inline-block bg-gradient-to-r from-indigo-700 to-purple-700 text-amber-300 px-3.5 py-1 rounded-full text-xs font-bold">
+                        🏛️ ঐতিহ্যবাহী শিক্ষাপ্রতিষ্ঠান • সরকারি অনুমোদিত
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold colorful-heading-blue">📖 বিদ্যালয় পরিচিতি (About Our School)</h2>
+                    <div id="display-about-text" class="text-slate-700 text-sm sm:text-base space-y-2.5 leading-relaxed">
+                        <p><strong class="text-indigo-900">BALI GRAMIN HIGH SCHOOL (H S)</strong> মুর্শিদাবাদ জেলার বালি পালপাড়া ও বালি গোকুলপুর অঞ্চলের অন্যতম প্রাচীন ও গৌরবময় শিক্ষাপ্রতিষ্ঠান। প্রতিষ্ঠালগ্ন থেকেই এই বিদ্যালয় নিরলসভাবে গ্রামীণ এলাকার ছাত্রছাত্রীদের মধ্যে শিক্ষার আলো ছড়িয়ে দিয়ে আসছে।</p>
+                        <p>অভিজ্ঞ ও স্নেহশীল শিক্ষক-শিক্ষিকাদের তত্ত্বাবধানে এখানে <strong class="text-purple-800">পঞ্চম (Class V) থেকে দ্বাদশ (Class XII)</strong> শ্রেণি পর্যন্ত পঠন-পাঠনের পাশাপাশি নৈতিক চরিত্র গঠন, শৃঙ্খলা, খেলাধুলা এবং আধুনিক বৃত্তিমূলক শিক্ষার সুব্যবস্থা রয়েছে।</p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 bg-gradient-to-br from-slate-900 via-indigo-950 to-purple-950 text-white p-6 rounded-2xl border-2 border-amber-400 shadow-lg space-y-3">
+                    <h3 class="text-lg font-extrabold text-amber-300 border-b border-white/20 pb-2">🏢 বিদ্যালয় অফিস ও যোগাযোগ</h3>
+                    <div id="display-office-text" class="text-xs sm:text-sm text-slate-200 space-y-2">
+                        <p>ভর্তি, কন্যাশ্রী প্রকল্প, পরীক্ষার রুটিন, সার্টিফিকেট বা অন্য <strong class="text-amber-300">যেকোনো তথ্য জানার থাকলে সরাসরি বিদ্যালয়ের অফিসে এসে যোগাযোগ করুন।</strong></p>
+                        <p><strong class="text-sky-300">⏰ অফিসের সময়:</strong> সোম - শুক্র: সকাল ১০:৩০ – বিকাল ৪:০০ | শনি: সকাল ১০:৩০ – দুপুর ১:৩০</p>
+                        <p><strong class="text-emerald-300">📞 ফোন:</strong> <span id="office-phone-display">+91 97325 12345</span></p>
+                        <p><strong class="text-pink-300">✉️ ইমেইল:</strong> <span id="office-email-display">baligraminhighschool@gmail.com</span></p>
+                        <p><strong class="text-amber-300">📍 ঠিকানা:</strong> <span id="office-address-display">Bali Palpara, Bali Gokulpur, Murshidabad - 742302</span></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- HM/TIC & Staff Preview Strip (Link to Full Staff Page) -->
+            <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-purple-200">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-6">
+                    <div>
+                        <span class="px-3 py-1 rounded-full bg-gradient-to-r from-amber-100 to-orange-100 text-amber-900 text-xs font-extrabold">বিদ্যালয় প্রশাসন ও শিক্ষকমণ্ডলী</span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold colorful-heading-sunset mt-1">প্রধান শিক্ষক / ভারপ্রাপ্ত শিক্ষক ও কর্মীবৃন্দ</h2>
+                    </div>
+                    <button onclick="showPage('staff', document.getElementById('nav-staff'))" class="btn-3d btn-purple text-xs sm:text-sm py-2.5 px-4">
+                        সকল শিক্ষক ও কর্মীদের তালিকা দেখুন ➔
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- HM / TIC Card -->
+                    <div class="bg-gradient-to-r from-amber-50 via-orange-50 to-rose-50 border border-amber-300 p-4 rounded-2xl flex items-center gap-3.5">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-rose-600 text-white flex items-center justify-center text-xl shrink-0 shadow">
+                            <i class="fa-solid fa-crown"></i>
+                        </div>
+                        <div>
+                            <span id="home-hm-role" class="text-[11px] font-extrabold text-rose-700 bg-rose-100 px-2 py-0.5 rounded-full">প্রধান শিক্ষক / ভারপ্রাপ্ত শিক্ষক</span>
+                            <h4 id="home-hm-name" class="text-base sm:text-lg font-extrabold text-rose-950 mt-1">শ্রী অরূপ কুমার চক্রবর্তী</h4>
+                        </div>
+                    </div>
+
+                    <!-- Teachers Count Card -->
+                    <div class="bg-gradient-to-r from-indigo-50 to-blue-50 border border-indigo-200 p-4 rounded-2xl flex items-center gap-3.5">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-600 text-white flex items-center justify-center text-xl shrink-0 shadow">
+                            <i class="fa-solid fa-chalkboard-user"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold text-indigo-700">সহকারী শিক্ষক-শিক্ষিকাবৃন্দ</span>
+                            <h4 id="home-teacher-count" class="text-base sm:text-lg font-extrabold text-indigo-950 mt-0.5">৮ জন অভিজ্ঞ শিক্ষক</h4>
+                        </div>
+                    </div>
+
+                    <!-- Non-Teaching Staff Count Card -->
+                    <div class="bg-gradient-to-r from-teal-50 to-emerald-50 border border-teal-200 p-4 rounded-2xl flex items-center gap-3.5">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-teal-600 to-emerald-600 text-white flex items-center justify-center text-xl shrink-0 shadow">
+                            <i class="fa-solid fa-users-gear"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold text-teal-700">করণিক ও শিক্ষাকর্মী (Clerk & Peon)</span>
+                            <h4 id="home-nonteaching-count" class="text-base sm:text-lg font-extrabold text-teal-950 mt-0.5">অফিস ও সহায়ক কর্মীবৃন্দ</h4>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Academics & Streams (Arts Only by default; Science/Commerce hidden unless Admin adds them) -->
+            <section class="space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-bold">পাঠ্যক্রম ও বিভাগ (Academics)</span>
+                        <h2 class="text-2xl font-extrabold colorful-heading-blue mt-1">সাধারণ ও উচ্চমাধ্যমিক বিভাগসমূহ</h2>
+                    </div>
+                </div>
+                <div id="academics-streams-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Rendered dynamically via JS: Secondary (V-X) & HS Arts Stream only by default -->
+                </div>
+            </section>
+
+            <!-- Special & Vocational Courses -->
+            <section class="space-y-4">
+                <div class="text-center max-w-2xl mx-auto">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold colorful-heading-sunset">🚀 আমাদের বিশেষ ও কারিগরি বিষয়সমূহ</h2>
+                    <p class="text-sm text-indigo-800 font-semibold mt-1">প্রতিটি বিষয়ের যোগ্যতা, নিয়মাবলী ও সিলেবাস জানতে নিচের বাটনে ক্লিক করুন</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Automobile -->
+                    <div class="bg-gradient-to-b from-white to-blue-50/70 rounded-2xl overflow-hidden shadow-md border border-blue-200 border-b-4 border-b-blue-600 flex flex-col justify-between">
+                        <div>
+                            <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=800&q=80" alt="Automobile" class="w-full h-48 object-cover">
+                            <div class="p-5">
+                                <span class="bg-blue-100 text-blue-900 px-3 py-0.5 rounded-full text-xs font-extrabold">Class IX - XII</span>
+                                <h3 class="text-lg font-extrabold text-blue-950 mt-2 mb-2">🚗 অটোমোবাইল (Automobile)</h3>
+                                <p class="text-sm text-slate-700">নবম থেকে দ্বাদশ শ্রেণি পর্যন্ত এই কোর্সটি রয়েছে। আলাদাভাবে ভর্তির প্রয়োজন নেই, তবে পূর্ববর্তী পরীক্ষায় ভালো রেজাল্ট থাকা আবশ্যক।</p>
+                            </div>
+                        </div>
+                        <div class="px-5 pb-5">
+                            <button class="btn-3d btn-blue w-full" onclick="showPage('sub-auto', document.getElementById('nav-auto'))">বিস্তারিত পেজ দেখুন ➔</button>
+                        </div>
+                    </div>
+
+                    <!-- Health & Hygiene -->
+                    <div class="bg-gradient-to-b from-white to-emerald-50/70 rounded-2xl overflow-hidden shadow-md border border-emerald-200 border-b-4 border-b-emerald-600 flex flex-col justify-between">
+                        <div>
+                            <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800&q=80" alt="Health and Hygiene" class="w-full h-48 object-cover">
+                            <div class="p-5">
+                                <span class="bg-emerald-100 text-emerald-900 px-3 py-0.5 rounded-full text-xs font-extrabold">Class IX - XII</span>
+                                <h3 class="text-lg font-extrabold text-emerald-950 mt-2 mb-2">🏥 হেলথ অ্যান্ড হাইজিন (Health & Hygiene)</h3>
+                                <p class="text-sm text-slate-700">নবম থেকে দ্বাদশ শ্রেণি পর্যন্ত এই কোর্সটি চালু আছে। আলাদা অ্যাডমিশন নিতে হবে না, তবে ছাত্রছাত্রীদের পরীক্ষার ফলাফল ভালো হতে হবে।</p>
+                            </div>
+                        </div>
+                        <div class="px-5 pb-5">
+                            <button class="btn-3d btn-green w-full" onclick="showPage('sub-health', document.getElementById('nav-health'))">বিস্তারিত পেজ দেখুন ➔</button>
+                        </div>
+                    </div>
+
+                    <!-- ICT Computer (Loads local "ict computer.jpg" from folder) -->
+                    <div class="bg-gradient-to-b from-white to-purple-50/70 rounded-2xl overflow-hidden shadow-md border border-purple-200 border-b-4 border-b-purple-600 flex flex-col justify-between">
+                        <div>
+                            <img src="ict computer.jpg" onerror="handleIctPhotoError(this)" alt="ICT Computer" class="w-full h-48 object-cover">
+                            <div class="p-5">
+                                <span class="bg-purple-100 text-purple-900 px-3 py-0.5 rounded-full text-xs font-extrabold">Class V থেকেই শুরু</span>
+                                <h3 class="text-lg font-extrabold text-purple-950 mt-2 mb-2">💻 আইসিটি কম্পিউটার (ICT Computer)</h3>
+                                <p class="text-sm text-slate-700">পঞ্চম শ্রেণি (Class V) থেকেই কম্পিউটার শিক্ষা শুরু হয়। এর জন্য কোনো আলাদা অ্যাডমিশন নিতে হবে না, সকল শিক্ষার্থীই এই সুযোগ পাবে।</p>
+                            </div>
+                        </div>
+                        <div class="px-5 pb-5">
+                            <button class="btn-3d btn-purple w-full" onclick="showPage('sub-ict', document.getElementById('nav-ict'))">বিস্তারিত পেজ দেখুন ➔</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Exam Routine & Result Date Grid -->
+            <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-2xl shadow-md border border-blue-200 border-t-4 border-t-blue-600">
+                    <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-3 flex-wrap gap-2">
+                        <h3 class="text-lg font-extrabold text-blue-950">📅 পরীক্ষার রুটিন ও সময়সূচি</h3>
+                        <div class="flex items-center gap-2">
+                            <span id="routine-download-slot"></span>
+                            <button onclick="showPage('holidays', document.getElementById('nav-holidays'))" class="text-xs font-bold text-blue-700 hover:underline">সব দেখুন</button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-sm">
+                            <thead>
+                                <tr class="bg-gradient-to-r from-blue-900 to-indigo-800 text-white">
+                                    <th class="p-2.5">পরীক্ষার নাম</th>
+                                    <th class="p-2.5">শ্রেণি</th>
+                                    <th class="p-2.5">শুরুর তারিখ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="exam-routine-tbody" class="divide-y divide-slate-200">
+                                <tr>
+                                    <td class="p-2.5 font-bold text-indigo-950">1st Summative Evaluation</td>
+                                    <td class="p-2.5 text-slate-700">Class V - X</td>
+                                    <td class="p-2.5 font-bold text-blue-700">১৫ এপ্রিল, ২০২৬</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 font-bold text-indigo-950">Class XI Annual Exam</td>
+                                    <td class="p-2.5 text-slate-700">Class XI</td>
+                                    <td class="p-2.5 font-bold text-blue-700">০৫ মার্চ, ২০২৬</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-md border border-emerald-200 border-t-4 border-t-emerald-600">
+                    <h3 class="text-lg font-extrabold text-emerald-950 border-b border-slate-200 pb-3 mb-3">🏆 পরীক্ষার ফলাফল (Result Date)</h3>
+                    <div id="result-updates-list" class="space-y-3">
+                        <div class="bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-300 border-l-4 border-l-emerald-600 p-4 rounded-xl">
+                            <strong class="text-emerald-950 text-base block">বার্ষিক পরীক্ষার ফলাফল (Class V - IX)</strong>
+                            <p class="text-sm text-emerald-800 mt-1">📅 ফলাফল প্রকাশের তারিখ: <strong class="text-rose-700">২০ ডিসেম্বর, ২০২৬ (সকাল ১১টা)</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Notice Board & Offline Form Download -->
+            <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-2xl shadow-md border border-amber-200 border-t-4 border-t-amber-500">
+                    <h3 class="text-lg font-extrabold text-amber-950 border-b border-slate-200 pb-3 mb-3">📢 সাম্প্রতিক নোটিশ বোর্ড</h3>
+                    <ul id="notice-board-list" class="space-y-2.5">
+                        <li class="p-3 bg-amber-50/60 border border-amber-200 border-l-4 border-l-amber-500 rounded-xl text-sm text-slate-800">
+                            <span class="bg-gradient-to-r from-blue-800 to-indigo-700 text-white px-2.5 py-0.5 rounded-full text-xs font-bold mr-2">০৩ ডিসে</span>
+                            ২০২৭ শিক্ষাবর্ষে পঞ্চম থেকে একাদশ শ্রেণিতে অনলাইন ভর্তি শুরু হয়েছে।
+                        </li>
+                        <li class="p-3 bg-amber-50/60 border border-amber-200 border-l-4 border-l-amber-500 rounded-xl text-sm text-slate-800">
+                            <span class="bg-gradient-to-r from-blue-800 to-indigo-700 text-white px-2.5 py-0.5 rounded-full text-xs font-bold mr-2">০১ ডিসে</span>
+                            নবম থেকে দ্বাদশ শ্রেণিতে ভালো ফলাফলের ভিত্তিতে অটোমোবাইল ও হেলথ কোর্স নেওয়ার সুযোগ।
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-md border border-teal-200 border-t-4 border-t-emerald-600 space-y-4">
+                    <h3 class="text-lg font-extrabold text-teal-950 border-b border-slate-200 pb-3">📥 অনলাইন ও অফলাইন ভর্তি লিংক</h3>
+                    <div class="bg-blue-50/60 p-4 rounded-xl border border-blue-200 flex items-center justify-between gap-3 flex-wrap">
+                        <div>
+                            <strong class="text-blue-950 block">অনলাইন অ্যাডমিশন পোর্টাল</strong>
+                            <span class="text-xs text-blue-700">সরাসরি অনলাইনে ফর্ম পূরণ করুন</span>
+                        </div>
+                        <a href="admission.html" class="btn-3d btn-blue py-2 px-4 text-xs sm:text-sm">ওপেন করুন</a>
+                    </div>
+                    <div class="bg-emerald-50/60 p-4 rounded-xl border border-emerald-200 flex items-center justify-between gap-3 flex-wrap">
+                        <div>
+                            <strong class="text-emerald-950 block">অফলাইন অ্যাডমিশন ফর্ম (PDF)</strong>
+                            <span class="text-xs text-emerald-700">Class V - XI প্রিন্ট কপি</span>
+                        </div>
+                        <button onclick="showToast('যেকোনো তথ্যের জন্য বিদ্যালয় অফিসে যোগাযোগ করুন!')" class="btn-3d btn-green py-2 px-4 text-xs sm:text-sm">ডাউনলোড</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Students' Corner (WB Govt Schemes) -->
+            <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-pink-200">
+                <div class="text-center max-w-2xl mx-auto mb-6">
+                    <span class="px-3 py-1 rounded-full bg-pink-100 text-pink-800 text-xs font-extrabold">ছাত্রছাত্রীদের কর্নার (Students' Corner)</span>
+                    <h2 class="text-2xl font-extrabold colorful-heading-sunset mt-1">পশ্চিমবঙ্গ সরকারি প্রকল্প ও বৃত্তিসমূহ</h2>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+                    <div class="p-4 rounded-2xl bg-gradient-to-br from-pink-50 to-rose-100 border border-pink-200">
+                        <strong class="text-pink-900 text-base block mb-1">🌸 কন্যাশ্রী প্রকল্প</strong>
+                        <p class="text-xs text-pink-800">ছাত্রীদের বার্ষিক K1 বৃত্তি এবং ১৮ বছর পূর্ণ হলে এককালীন K2 (₹২৫,০০০) অনুদান।</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-100 border border-blue-200">
+                        <strong class="text-blue-900 text-base block mb-1">🎓 স্বামী বিবেকানন্দ বৃত্তি</strong>
+                        <p class="text-xs text-blue-800">মাধ্যমিকে ৬০% বা তার বেশি নম্বরপ্রাপ্ত একাদশ-দ্বাদশ শ্রেণির ছাত্রছাত্রীদের স্কলারশিপ।</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-100 border border-emerald-200">
+                        <strong class="text-emerald-900 text-base block mb-1">🚲 সবুজ সাথী ও ইউনিফর্ম</strong>
+                        <p class="text-xs text-emerald-800">নবম শ্রেণিতে বিনামূল্যে সাইকেল এবং পঞ্চম-অষ্টম শ্রেণিতে স্কুল ড্রেস ও পাঠ্যবই।</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-gradient-to-br from-amber-50 to-orange-100 border border-amber-200">
+                        <strong class="text-amber-900 text-base block mb-1">🍚 মিড-ডে মিল ও ঐক্যশ্রী</strong>
+                        <p class="text-xs text-amber-800">পঞ্চম থেকে অষ্টম শ্রেণিতে পুষ্টিকর মধ্যাহ্নভোজন এবং ঐক্যশ্রী/শিক্ষাশ্রী বৃত্তি।</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Motivational Section -->
+            <section class="bg-gradient-to-br from-slate-950 via-indigo-950 to-purple-950 rounded-3xl p-8 text-white text-center border-2 border-amber-400/60 shadow-xl space-y-5">
+                <span class="inline-block bg-amber-400/20 text-amber-300 border border-amber-400 px-4 py-1 rounded-full text-xs font-extrabold">
+                    ✨ ছাত্রছাত্রীদের প্রতি বিদ্যালয়ের বার্তা
+                </span>
+                <h3 class="text-xl sm:text-2xl font-extrabold max-w-3xl mx-auto text-amber-200 drop-shadow-[0_2px_4px_rgba(0,0,0,0.75)]">
+                    “শিক্ষা হলো সেই শক্তিশালী অস্ত্র, যা দিয়ে তুমি নিজেকে এবং পুরো পৃথিবীকে বদলে দিতে পারো।”
+                </h3>
+                <p class="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto">
+                    প্রিয় ছাত্রছাত্রীরা, কখনো নিজের স্বপ্নকে ছোট ভাববে না। নিয়মিত অধ্যবসায়, শিক্ষকদের প্রতি শ্রদ্ধা এবং আত্মবিশ্বাস থাকলে তোমরা জীবনের সর্বোচ্চ শিখরে পৌঁছাতে পারবে।
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl mx-auto pt-2 text-left">
+                    <div class="bg-white/10 border border-amber-400/30 p-4 rounded-2xl">
+                        <strong class="text-amber-300 block text-base mb-1">📚 নিয়মিত অধ্যবসায়</strong>
+                        <span class="text-xs text-slate-200">প্রতিদিনের পড়া প্রতিদিন শেষ করো, সাফল্য আসবেই।</span>
+                    </div>
+                    <div class="bg-white/10 border border-emerald-400/30 p-4 rounded-2xl">
+                        <strong class="text-emerald-300 block text-base mb-1">⏰ শৃঙ্খলা ও সময়ানুবর্তিতা</strong>
+                        <span class="text-xs text-slate-200">সময়কে মূল্য দাও, সময় তোমাকে সম্মান দেবে।</span>
+                    </div>
+                    <div class="bg-white/10 border border-sky-400/30 p-4 rounded-2xl">
+                        <strong class="text-sky-300 block text-base mb-1">💡 কারিগরি ও আধুনিক দক্ষতা</strong>
+                        <span class="text-xs text-slate-200">বইয়ের শিক্ষার পাশাপাশি কম্পিউটার জ্ঞান অর্জন করো।</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- ==================== PAGE 2: STAFF DIRECTORY (HM/TIC, Teachers ONLY Names, Clerk & Peon Separate) ==================== -->
+    <div id="page-staff" class="page-section">
+        <div class="max-w-7xl mx-auto px-4 py-8 space-y-8">
+            <div class="text-center max-w-2xl mx-auto">
+                <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-extrabold">বিদ্যালয় পরিবার (Staff Directory)</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold colorful-heading-blue mt-2">প্রধান শিক্ষক, শিক্ষকমণ্ডলী ও শিক্ষাকর্মীবৃন্দ</h2>
+            </div>
+
+            <!-- 1. HM / TIC Separate Card -->
+            <div class="max-w-2xl mx-auto bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 p-1 rounded-3xl shadow-lg">
+                <div class="bg-white rounded-[22px] p-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+                    <div class="flex flex-col sm:flex-row items-center gap-4">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-100 to-rose-100 text-rose-700 flex items-center justify-center text-3xl shrink-0">
+                            <i class="fa-solid fa-crown"></i>
+                        </div>
+                        <div>
+                            <span id="staff-page-hm-role" class="inline-block px-3 py-0.5 rounded-full bg-rose-100 text-rose-700 text-xs font-extrabold mb-1">
+                                প্রধান শিক্ষক / ভারপ্রাপ্ত শিক্ষক
+                            </span>
+                            <h3 id="staff-page-hm-name" class="text-xl sm:text-2xl font-extrabold text-rose-950">শ্রী অরূপ কুমার চক্রবর্তী</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Teaching Staff (ONLY Names - No Photo, No Qualification) & 3. Clerk & Peon Separate -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Teaching Staff (7 Cols) -->
+                <div class="lg:col-span-7 bg-white rounded-3xl p-6 shadow-md border border-indigo-200">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
+                        <div>
+                            <h3 class="text-xl font-extrabold text-indigo-950">👨‍🏫 শিক্ষক-শিক্ষিকাবৃন্দ (Teaching Staff)</h3>
+                            <p class="text-xs text-indigo-600 font-semibold">সহকারী শিক্ষক ও শিক্ষিকাগণের নামের তালিকা</p>
+                        </div>
+                        <span id="staff-teacher-count" class="bg-indigo-100 text-indigo-800 text-xs font-extrabold px-3 py-1 rounded-full">0 জন</span>
+                    </div>
+                    <div id="staff-teachers-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <!-- Rendered via JS: ONLY Teacher Names -->
+                    </div>
+                </div>
+
+                <!-- Non-Teaching Staff: Clerk & Peon Separate (5 Cols) -->
+                <div class="lg:col-span-5 space-y-6">
+                    <!-- Clerk Section -->
+                    <div class="bg-white rounded-3xl p-6 shadow-md border border-teal-200">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+                            <h3 class="text-lg font-extrabold text-teal-900">🗂️ করণিক (Clerk)</h3>
+                            <span class="text-xs font-bold bg-teal-50 text-teal-700 px-2.5 py-1 rounded-full">অফিস বিভাগ</span>
+                        </div>
+                        <div id="staff-clerks-list" class="space-y-2.5">
+                            <!-- Rendered via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Peon Section -->
+                    <div class="bg-white rounded-3xl p-6 shadow-md border border-amber-200">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+                            <h3 class="text-lg font-extrabold text-amber-900">🔔 শিক্ষাকর্মী / পিওন (Peon)</h3>
+                            <span class="text-xs font-bold bg-amber-50 text-amber-800 px-2.5 py-1 rounded-full">সহায়ক কর্মী</span>
+                        </div>
+                        <div id="staff-peons-list" class="space-y-2.5">
+                            <!-- Rendered via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <button class="btn-3d btn-orange" onclick="showPage('home', document.getElementById('nav-home'))">⬅ হোম পেজে ফিরে যান</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== PAGE 3: HOLIDAY LIST & EXAM ROUTINE (Printable) ==================== -->
+    <div id="page-holidays" class="page-section">
+        <div class="max-w-7xl mx-auto px-4 py-8 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-extrabold">একাডেমিক ক্যালেন্ডার</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold colorful-heading-sunset mt-1">ছুটির তালিকা ও পরীক্ষার রুটিন</h2>
+                </div>
+                <button onclick="printHolidayAndRoutine()" class="btn-3d btn-blue text-xs sm:text-sm">
+                    <i class="fa-solid fa-print"></i> প্রিন্ট করুন (Print)
+                </button>
+            </div>
+
+            <div id="holiday-routine-print-area" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Holiday List (6 Cols) -->
+                <div class="lg:col-span-6 bg-white rounded-3xl p-6 shadow-md border border-rose-200">
+                    <h3 class="text-xl font-extrabold text-rose-800 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-calendar-days text-rose-600"></i> বিদ্যালয়ের ছুটির তালিকা (Holiday List)
+                    </h3>
+                    <div class="overflow-x-auto rounded-2xl border border-rose-200">
+                        <table class="w-full text-left border-collapse text-sm">
+                            <thead>
+                                <tr class="bg-gradient-to-r from-rose-700 to-amber-600 text-white">
+                                    <th class="p-3">ছুটির উপলক্ষ</th>
+                                    <th class="p-3">তারিখ</th>
+                                    <th class="p-3 text-center">দিন</th>
+                                </tr>
+                            </thead>
+                            <tbody id="holiday-list-tbody" class="divide-y divide-slate-100">
+                                <!-- Rendered via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Full Exam Routine (6 Cols) -->
+                <div class="lg:col-span-6 bg-white rounded-3xl p-6 shadow-md border border-blue-200">
+                    <h3 class="text-xl font-extrabold text-blue-900 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-file-pen text-blue-600"></i> পরীক্ষার সময়সূচি (Exam Routine)
+                    </h3>
+                    <div class="overflow-x-auto rounded-2xl border border-blue-200">
+                        <table class="w-full text-left border-collapse text-sm">
+                            <thead>
+                                <tr class="bg-gradient-to-r from-blue-900 to-indigo-800 text-white">
+                                    <th class="p-3">পরীক্ষার নাম</th>
+                                    <th class="p-3">শ্রেণি</th>
+                                    <th class="p-3">শুরুর তারিখ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="full-exam-routine-tbody" class="divide-y divide-slate-100">
+                                <!-- Rendered via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <button class="btn-3d btn-orange" onclick="showPage('home', document.getElementById('nav-home'))">⬅ হোম পেজে ফিরে যান</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== PAGE 4: AUTOMOBILE ==================== -->
+    <div id="page-sub-auto" class="page-section">
+        <div class="max-w-5xl mx-auto px-4 py-8">
+            <div class="bg-white rounded-3xl overflow-hidden shadow-lg border border-blue-200">
+                <div class="h-64 sm:h-72 relative">
+                    <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80" alt="Automobile" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent flex flex-col justify-end p-6 text-white">
+                        <span class="bg-amber-400 text-slate-950 px-3 py-1 rounded-full text-xs font-extrabold w-fit mb-2">Class IX - XII ভোকেশনাল কোর্স</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-amber-300">🚗 অটোমোবাইল ইঞ্জিনিয়ারিং ও টেকনোলজি</h2>
+                    </div>
+                </div>
+                <div class="p-6 space-y-5">
+                    <div class="bg-blue-50 border border-blue-200 border-l-4 border-l-blue-600 p-4 rounded-xl text-blue-950 text-sm">
+                        <strong>📌 গুরুত্বপূর্ণ নিয়মাবলী:</strong> এই কোর্সটি <strong>নবম (Class IX) থেকে দ্বাদশ (Class XII)</strong> শ্রেণি পর্যন্ত চালু রয়েছে। আলাদা অ্যাডমিশন লাগবে না, তবে পূর্ববর্তী পরীক্ষায় ভালো রেজাল্ট থাকা আবশ্যক।
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm font-bold text-blue-950">
+                        <div class="bg-blue-50/70 p-4 rounded-xl border-l-4 border-blue-600">🔧 টু-হুইলার ও ফোর-হুইলার ইঞ্জিন পরিচিতি</div>
+                        <div class="bg-blue-50/70 p-4 rounded-xl border-l-4 border-blue-600">⚙️ আধুনিক ওয়ার্কশপ টুলস ও যন্ত্রপাতির ব্যবহার</div>
+                        <div class="bg-blue-50/70 p-4 rounded-xl border-l-4 border-blue-600">🔋 অটোমোবাইল ইলেকট্রিক্যাল ও ব্যাটারি সিস্টেম</div>
+                        <div class="bg-blue-50/70 p-4 rounded-xl border-l-4 border-blue-600">📜 সরকারি সার্টিফিকেট ও কর্মসংস্থানের সুযোগ</div>
+                    </div>
+                    <button class="btn-3d btn-orange" onclick="showPage('home', document.getElementById('nav-home'))">⬅ হোম পেজে ফিরে যান</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== PAGE 5: HEALTH & HYGIENE ==================== -->
+    <div id="page-sub-health" class="page-section">
+        <div class="max-w-5xl mx-auto px-4 py-8">
+            <div class="bg-white rounded-3xl overflow-hidden shadow-lg border border-emerald-200">
+                <div class="h-64 sm:h-72 relative">
+                    <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=1200&q=80" alt="Health" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent flex flex-col justify-end p-6 text-white">
+                        <span class="bg-emerald-400 text-slate-950 px-3 py-1 rounded-full text-xs font-extrabold w-fit mb-2">Class IX - XII স্বাস্থ্য ও প্রাথমিক চিকিৎসা</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-emerald-300">🏥 হেলথ অ্যান্ড হাইজিন (Health & Hygiene)</h2>
+                    </div>
+                </div>
+                <div class="p-6 space-y-5">
+                    <div class="bg-emerald-50 border border-emerald-200 border-l-4 border-l-emerald-600 p-4 rounded-xl text-emerald-950 text-sm">
+                        <strong>📌 গুরুত্বপূর্ণ নিয়মাবলী:</strong> এই কোর্সটি <strong>নবম (Class IX) থেকে দ্বাদশ (Class XII)</strong> শ্রেণি পর্যন্ত থাকবে। আলাদা অ্যাডমিশন লাগবে না, তবে পূর্ববর্তী পরীক্ষায় ভালো রেজাল্ট থাকা আবশ্যক।
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm font-bold text-emerald-950">
+                        <div class="bg-emerald-50/70 p-4 rounded-xl border-l-4 border-emerald-600">🩺 প্রাথমিক চিকিৎসা (First Aid) ও জরুরি সেবা</div>
+                        <div class="bg-emerald-50/70 p-4 rounded-xl border-l-4 border-emerald-600">🥗 সুষম খাদ্য, পুষ্টি ও ব্যক্তিগত স্বাস্থ্যবিধি</div>
+                        <div class="bg-emerald-50/70 p-4 rounded-xl border-l-4 border-emerald-600">🌡️ রক্তচাপ, পালস ও তাপমাত্রা পরিমাপ প্রশিক্ষণ</div>
+                        <div class="bg-emerald-50/70 p-4 rounded-xl border-l-4 border-emerald-600">🏥 নার্সিং ও প্যারামেডিক্যাল শিক্ষার প্রাথমিক ভিত্তি</div>
+                    </div>
+                    <button class="btn-3d btn-orange" onclick="showPage('home', document.getElementById('nav-home'))">⬅ হোম পেজে ফিরে যান</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== PAGE 6: ICT COMPUTER (Loads local "ict computer.jpg" from folder) ==================== -->
+    <div id="page-sub-ict" class="page-section">
+        <div class="max-w-5xl mx-auto px-4 py-8">
+            <div class="bg-white rounded-3xl overflow-hidden shadow-lg border border-purple-200">
+                <div class="h-64 sm:h-80 relative bg-slate-900">
+                    <img src="ict computer.jpg" onerror="handleIctPhotoError(this)" alt="ICT Computer" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent flex flex-col justify-end p-6 text-white">
+                        <span class="bg-purple-400 text-slate-950 px-3 py-1 rounded-full text-xs font-extrabold w-fit mb-2">Class V থেকেই শুরু</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-purple-200">💻 আইসিটি কম্পিউটার শিক্ষা (ICT Computer)</h2>
+                    </div>
+                </div>
+                <div class="p-6 space-y-5">
+                    <div class="bg-purple-50 border border-purple-200 border-l-4 border-l-purple-600 p-4 rounded-xl text-purple-950 text-sm">
+                        <strong>📌 গুরুত্বপূর্ণ নিয়মাবলী:</strong> আমাদের বিদ্যালয়ে <strong>পঞ্চম শ্রেণি (Class V) থেকেই কম্পিউটার ক্লাস শুরু</strong> হয়। এর জন্য আলাদা কোনো অ্যাডমিশন নিতে হবে না।
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm font-bold text-purple-950">
+                        <div class="bg-purple-50/70 p-4 rounded-xl border-l-4 border-purple-600">🖥️ কম্পিউটার হার্ডওয়্যার ও অপারেটিং সিস্টেম</div>
+                        <div class="bg-purple-50/70 p-4 rounded-xl border-l-4 border-purple-600">📊 MS Word, Excel ও PowerPoint প্রজেক্ট</div>
+                        <div class="bg-purple-50/70 p-4 rounded-xl border-l-4 border-purple-600">🌐 ইন্টারনেট, ইমেইল ও সাইবার নিরাপত্তা</div>
+                        <div class="bg-purple-50/70 p-4 rounded-xl border-l-4 border-purple-600">👨‍💻 বেসিক কোডিং ও ওয়েব ডিজাইন পরিচিতি</div>
+                    </div>
+                    <button class="btn-3d btn-orange" onclick="showPage('home', document.getElementById('nav-home'))">⬅ হোম পেজে ফিরে যান</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== PAGE 7: KANYASHREE PORTAL ==================== -->
+    <div id="page-kanyashree" class="page-section">
+        <div class="max-w-7xl mx-auto px-4 py-8 space-y-6">
+            <div class="bg-gradient-to-br from-rose-950 via-pink-900 to-pink-700 text-white p-6 sm:p-8 rounded-3xl shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-7 space-y-3">
+                    <span class="inline-block bg-white/20 border border-amber-300 text-amber-200 px-3.5 py-1 rounded-full text-xs font-extrabold">পশ্চিমবঙ্গ সরকার প্রকল্প</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-amber-200">🌸 কন্যাশ্রী প্রকল্প পোর্টাল</h2>
+                    <p class="text-sm sm:text-base text-pink-100 leading-relaxed">
+                        <strong>BALI GRAMIN HIGH SCHOOL (H S)</strong>-এর ছাত্রীদের জন্য কন্যাশ্রী K1 (₹১,০০০) ও K2 (₹২৫,০০০) প্রকল্পের ফর্ম বিজ্ঞপ্তি ও অফিসিয়াল তালিকা। ছাত্রীদের তথ্যের সুরক্ষার জন্য মোবাইল নম্বর ও ক্লাস সাধারণের জন্য গোপন রাখা হয়েছে।
+                    </p>
+                </div>
+                <div class="lg:col-span-5">
+                    <div class="kanyashree-photo-card relative rounded-2xl overflow-hidden border-4 border-amber-300 bg-rose-950 pb-9 shadow-lg">
+                        <img id="kanyashree-banner-photo" src="kanyashree.jpg" onerror="if(this.src.endsWith('kanyashree.jpg')){this.src='kanyashree.png';}else if(this.src.endsWith('kanyashree.png')){this.src='kanyashree.jpeg';}" alt="Kanyashree">
+                        <div class="absolute bottom-0 inset-x-0 bg-rose-950/95 py-2 px-3 text-center text-amber-200 font-bold text-xs">
+                            🌸 কন্যাশ্রী প্রকল্প • BALI GRAMIN HIGH SCHOOL (H S)
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 shadow-md border-t-4 border-t-pink-600">
+                <h3 class="text-lg sm:text-xl font-extrabold text-pink-800 mb-4">📂 কন্যাশ্রী অফিসিয়াল তালিকা, ফর্ম বিজ্ঞপ্তি ও ফাইল</h3>
+                <div id="kanyashree-uploads-container" class="space-y-4">
+                    <div id="kanyashree-empty-msg" class="bg-pink-50 border-2 border-dashed border-pink-300 p-6 rounded-2xl text-center text-pink-900 font-semibold">
+                        কন্যাশ্রী সংক্রান্ত নতুন ফর্ম বা নামের তালিকা প্রকাশিত হলে এখানে দেখা যাবে।
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <button class="btn-3d btn-orange" onclick="showPage('home', document.getElementById('nav-home'))">⬅ হোম পেজে ফিরে যান</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== PAGE 8: SCHOOL PROGRAM & PHOTO GALLERY ==================== -->
+    <div id="page-gallery" class="page-section">
+        <div class="max-w-7xl mx-auto px-4 py-8 space-y-6">
+            <div class="text-center max-w-2xl mx-auto">
+                <h2 class="text-2xl sm:text-3xl font-extrabold colorful-heading-blue">📸 স্কুল প্রোগ্রাম ও ফটো গ্যালারি</h2>
+                <p class="text-sm text-indigo-700 font-semibold mt-1">বিদ্যালয়ের বিভিন্ন অনুষ্ঠান, সাংস্কৃতিক প্রোগ্রাম ও পঠন-পাঠনের মুহূর্ত (তারিখ অনুযায়ী সংরক্ষিত)</p>
+            </div>
+
+            <!-- Date Filter Bar -->
+            <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-indigo-200 flex flex-wrap items-center justify-center gap-3">
+                <label for="galleryDateFilter" class="font-bold text-indigo-950 text-sm">📅 তারিখ অনুযায়ী ছবি দেখুন:</label>
+                <select id="galleryDateFilter" onchange="filterGalleryByDate()" class="px-4 py-2 rounded-xl border border-indigo-300 text-sm font-bold text-indigo-900 bg-indigo-50/50">
+                    <option value="ALL">সকল তারিখের প্রোগ্রাম দেখুন</option>
+                </select>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="school-gallery-grid">
+                <div class="gallery-item bg-white rounded-2xl overflow-hidden shadow-md border border-slate-200 flex flex-col" data-date="DEFAULT">
+                    <img src="school.jpg" onerror="this.onerror=null; this.src='school.png';" alt="School Building" class="w-full h-56 object-cover">
+                    <div class="p-4 text-center">
+                        <p class="font-bold text-indigo-950">আমাদের বিদ্যালয় প্রাঙ্গণ</p>
+                        <span class="text-xs text-slate-500">BALI GRAMIN HIGH SCHOOL (H S)</span>
+                    </div>
+                </div>
+                <div class="gallery-item bg-white rounded-2xl overflow-hidden shadow-md border border-slate-200 flex flex-col" data-date="DEFAULT">
+                    <img src="ict computer.jpg" onerror="handleIctPhotoError(this)" alt="Computer Lab" class="w-full h-56 object-cover">
+                    <div class="p-4 text-center">
+                        <p class="font-bold text-purple-950">আইসিটি কম্পিউটার ল্যাব</p>
+                        <span class="text-xs text-slate-500">আধুনিক প্র্যাকটিক্যাল ক্লাস</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <button class="btn-3d btn-orange" onclick="showPage('home', document.getElementById('nav-home'))">⬅ হোম পেজে ফিরে যান</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MASTER ADMIN DASHBOARD (Hidden Until Secret Login) ==================== -->
+    <div id="admin-panel" class="hidden max-w-7xl mx-auto my-8 px-4">
+        <div class="bg-slate-950 text-white p-5 sm:p-8 rounded-3xl border-2 border-amber-400 shadow-2xl space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
+                <div>
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-amber-400">⚙️ স্কুল ওয়েবসাইট মাস্টার অ্যাডমিন প্যানেল</h3>
+                    <p class="text-xs text-slate-400 mt-0.5">এখান থেকে স্কুলের কোড, সময়, HM/TIC, শিক্ষক তালিকা, ক্লার্ক/পিওন, ছুটি, রুটিন ও বিভাগ পরিবর্তন করুন</p>
+                </div>
+                <button class="btn-3d btn-orange py-2 px-4 text-xs sm:text-sm" onclick="closeAdmin()">
+                    <i class="fa-solid fa-right-from-bracket"></i> লগআউট / বন্ধ করুন
+                </button>
+            </div>
+
+            <div id="firebase-status-msg" class="bg-emerald-950/80 border border-emerald-500 text-emerald-200 px-4 py-3 rounded-xl text-xs sm:text-sm">
+                🌐 Firebase Cloud Status: সংযোগ যাচাই করা হচ্ছে...
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+                <!-- 1. School Codes, Timings, Contact & Photo -->
+                <div class="bg-slate-900 p-5 rounded-2xl border border-slate-700 space-y-3">
+                    <h4 class="text-amber-300 font-extrabold text-base border-b border-slate-800 pb-2">🏫 ১. স্কুল কোড, সময় ও যোগাযোগ</h4>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="text-[11px] text-slate-300">UDISE Code:</label>
+                            <input type="text" id="admin-udise" class="w-full p-2 rounded-lg text-slate-900 text-xs font-bold">
+                        </div>
+                        <div>
+                            <label class="text-[11px] text-slate-300">WBBSE Index No.:</label>
+                            <input type="text" id="admin-index" class="w-full p-2 rounded-lg text-slate-900 text-xs font-bold">
+                        </div>
+                        <div>
+                            <label class="text-[11px] text-slate-300">HS Code:</label>
+                            <input type="text" id="admin-hscode" class="w-full p-2 rounded-lg text-slate-900 text-xs font-bold">
+                        </div>
+                        <div>
+                            <label class="text-[11px] text-slate-300">ফোন নম্বর:</label>
+                            <input type="text" id="admin-phone" class="w-full p-2 rounded-lg text-slate-900 text-xs font-bold">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="text-[11px] text-slate-300">ইমেইল আইডি:</label>
+                        <input type="email" id="admin-email" class="w-full p-2 rounded-lg text-slate-900 text-xs font-bold">
+                    </div>
+                    <div class="grid grid-cols-3 gap-2">
+                        <div>
+                            <label class="text-[11px] text-slate-300">অফিস টাইম:</label>
+                            <input type="text" id="admin-office-time" class="w-full p-2 rounded-lg text-slate-900 text-xs font-bold">
+                        </div>
+                        <div>
+                            <label class="text-[11px] text-slate-300">ক্লাস টাইম:</label>
+                            <input type="text" id="admin-class-time" class="w-full p-2 rounded-lg text-slate-900 text-xs font-bold">
+                        </div>
+                        <div>
+                            <label class="text-[11px] text-slate-300">টিফিন টাইম:</label>
+                            <input type="text" id="admin-tiffin-time" class="w-full p-2 rounded-lg text-slate-900 text-xs font-bold">
+                        </div>
+                    </div>
+                    <button onclick="saveSchoolMetaSettings()" class="btn-3d btn-green w-full text-xs py-2.5">✔ কোড ও সময় সেভ করুন</button>
+                    <button onclick="editSchoolTexts()" class="btn-3d btn-blue w-full text-xs py-2">✏️ পরিচিতি ও অফিসের বিস্তারিত এডিট</button>
+                </div>
+
+                <!-- 2. HM/TIC, Teaching Staff (ONLY Names), Clerk & Peon Separate -->
+                <div class="bg-slate-900 p-5 rounded-2xl border border-amber-500/50 space-y-3">
+                    <h4 class="text-amber-300 font-extrabold text-base border-b border-slate-800 pb-2">👨‍🏫 ২. HM/TIC, শিক্ষক, ক্লার্ক ও পিওন</h4>
+                    
+                    <!-- HM / TIC -->
+                    <div class="bg-slate-800 p-3 rounded-xl space-y-2">
+                        <label class="text-[11px] text-amber-300 font-bold block">HM / TIC পদবী ও নাম:</label>
+                        <select id="admin-hm-role" class="w-full p-2 rounded-lg text-slate-900 text-xs font-bold">
+                            <option value="প্রধান শিক্ষক (Headmaster)">প্রধান শিক্ষক (Headmaster)</option>
+                            <option value="প্রধান শিক্ষিকা (Headmistress)">প্রধান শিক্ষিকা (Headmistress)</option>
+                            <option value="ভারপ্রাপ্ত শিক্ষক (TIC)">ভারপ্রাপ্ত শিক্ষক (TIC)</option>
+                        </select>
+                        <div class="flex gap-1.5">
+                            <input type="text" id="admin-hm-name" placeholder="HM/TIC নাম" class="flex-1 p-2 rounded-lg text-slate-900 text-xs font-bold">
+                            <button onclick="saveHmDetails()" class="bg-amber-400 text-slate-950 font-bold px-3 rounded-lg text-xs">সেভ</button>
+                        </div>
+                    </div>
+
+                    <!-- Teachers (ONLY Name) -->
+                    <div class="bg-slate-800 p-3 rounded-xl space-y-2">
+                        <label class="text-[11px] text-indigo-300 font-bold block">শিক্ষক-শিক্ষিকার নাম যোগ (শুধুমাত্র নাম):</label>
+                        <div class="flex gap-1.5">
+                            <input type="text" id="admin-new-teacher" placeholder="শিক্ষকের নাম লিখুন..." class="flex-1 p-2 rounded-lg text-slate-900 text-xs">
+                            <button onclick="addTeacherName()" class="bg-indigo-600 text-white font-bold px-3 rounded-lg text-xs">+ যোগ</button>
+                        </div>
+                        <div id="admin-teachers-mini-list" class="max-h-24 overflow-y-auto space-y-1 text-xs pt-1"></div>
+                    </div>
+
+                    <!-- Clerk & Peon Separate -->
+                    <div class="grid grid-cols-2 gap-2">
+                        <div class="bg-slate-800 p-2.5 rounded-xl space-y-1.5">
+                            <label class="text-[11px] text-teal-300 font-bold block">করণিক (Clerk):</label>
+                            <div class="flex gap-1">
+                                <input type="text" id="admin-new-clerk" placeholder="নাম..." class="w-full p-1.5 rounded text-slate-900 text-xs">
+                                <button onclick="addClerkName()" class="bg-teal-600 px-2 rounded text-xs font-bold">+</button>
+                            </div>
+                            <div id="admin-clerks-mini-list" class="max-h-20 overflow-y-auto space-y-1 text-[11px]"></div>
+                        </div>
+
+                        <div class="bg-slate-800 p-2.5 rounded-xl space-y-1.5">
+                            <label class="text-[11px] text-orange-300 font-bold block">পিওন (Peon):</label>
+                            <div class="flex gap-1">
+                                <input type="text" id="admin-new-peon" placeholder="নাম..." class="w-full p-1.5 rounded text-slate-900 text-xs">
+                                <button onclick="addPeonName()" class="bg-orange-600 px-2 rounded text-xs font-bold">+</button>
+                            </div>
+                            <div id="admin-peons-mini-list" class="max-h-20 overflow-y-auto space-y-1 text-[11px]"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Holiday List & Academic Streams (Add Science/Commerce Later) -->
+                <div class="bg-slate-900 p-5 rounded-2xl border border-rose-500/50 space-y-3">
+                    <h4 class="text-rose-300 font-extrabold text-base border-b border-slate-800 pb-2">📅 ৩. ছুটির তালিকা ও বিভাগ যোগ</h4>
+                    
+                    <!-- Add Holiday -->
+                    <div class="bg-slate-800 p-3 rounded-xl space-y-2">
+                        <label class="text-[11px] text-rose-300 font-bold block">নতুন ছুটি যোগ করুন (Chutir List):</label>
+                        <input type="text" id="admin-holiday-occasion" placeholder="ছুটির উপলক্ষ (যেমন: সরস্বতী পূজা)" class="w-full p-2 rounded-lg text-slate-900 text-xs">
+                        <div class="grid grid-cols-2 gap-1.5">
+                            <input type="text" id="admin-holiday-date" placeholder="তারিখ (২৩ জানুয়ারি)" class="p-2 rounded-lg text-slate-900 text-xs">
+                            <input type="text" id="admin-holiday-days" placeholder="দিন (১ দিন)" class="p-2 rounded-lg text-slate-900 text-xs">
+                        </div>
+                        <button onclick="addHolidayItem()" class="bg-rose-600 hover:bg-rose-700 text-white font-bold w-full py-1.5 rounded-lg text-xs">+ ছুটির তালিকায় যোগ করুন</button>
+                        <div id="admin-holidays-mini-list" class="max-h-24 overflow-y-auto space-y-1 text-[11px] pt-1"></div>
+                    </div>
+
+                    <!-- Add Science / Commerce Stream Later -->
+                    <div class="bg-slate-800 p-3 rounded-xl space-y-2">
+                        <label class="text-[11px] text-purple-300 font-bold block">ভবিষ্যতে বিজ্ঞান / বাণিজ্য বিভাগ যোগ:</label>
+                        <input type="text" id="admin-stream-title" placeholder="যেমন: উচ্চমাধ্যমিক - বিজ্ঞান বিভাগ" class="w-full p-1.5 rounded-lg text-slate-900 text-xs">
+                        <input type="text" id="admin-stream-subjects" placeholder="বিষয়সমূহ (পদার্থবিদ্যা, রসায়ন, গণিত)" class="w-full p-1.5 rounded-lg text-slate-900 text-xs">
+                        <button onclick="addAcademicStream()" class="bg-purple-600 hover:bg-purple-700 text-white font-bold w-full py-1.5 rounded-lg text-xs">+ নতুন বিভাগ যুক্ত করুন</button>
+                        <div id="admin-streams-mini-list" class="max-h-20 overflow-y-auto space-y-1 text-[11px]"></div>
+                    </div>
+                </div>
+
+                <!-- 4. School Program Photo Upload -->
+                <div class="bg-slate-900 p-5 rounded-2xl border border-slate-700 space-y-2.5">
+                    <h4 class="text-amber-300 font-extrabold text-base border-b border-slate-800 pb-2">📸 ৪. স্কুল প্রোগ্রাম ফটো আপলোড</h4>
+                    <label class="text-xs text-slate-300 block">অনুষ্ঠানের তারিখ (Date *):</label>
+                    <input type="date" id="photoDate" class="w-full p-2 rounded-lg text-slate-900 text-xs">
+                    <input type="text" id="photoCaption" placeholder="অনুষ্ঠানের নাম / শিরোনাম" class="w-full p-2 rounded-lg text-slate-900 text-xs">
+                    <textarea id="photoSubCaption" rows="2" placeholder="বিস্তারিত ক্যাপশন (ঐচ্ছিক)..." class="w-full p-2 rounded-lg text-slate-900 text-xs"></textarea>
+                    <input type="file" id="programPhotoInput" accept="image/*" multiple class="w-full text-xs text-slate-300">
+                    <button class="btn-3d btn-orange w-full text-xs py-2.5" onclick="uploadProgramPhotos()">+ তারিখ ও ক্যাপশন সহ সেভ করুন</button>
+                </div>
+
+                <!-- 5. Notice Board & Exam Routine -->
+                <div class="bg-slate-900 p-5 rounded-2xl border border-slate-700 space-y-3">
+                    <h4 class="text-amber-300 font-extrabold text-base border-b border-slate-800 pb-2">📢 ৫. নোটিশ ও পরীক্ষার রুটিন</h4>
+                    <div class="space-y-1.5">
+                        <input type="text" id="newNoticeDate" placeholder="তারিখ (যেমন: ১০ ডিসে)" class="w-full p-2 rounded-lg text-slate-900 text-xs">
+                        <input type="text" id="newNoticeText" placeholder="নোটিশের বিবরণ লিখুন..." class="w-full p-2 rounded-lg text-slate-900 text-xs">
+                        <button class="btn-3d btn-green w-full text-xs py-2" onclick="addNotice()">+ লাইভ নোটিশ প্রকাশ করুন</button>
+                    </div>
+                    <div class="border-t border-slate-800 pt-2.5 space-y-1.5">
+                        <input type="text" id="examNameInput" placeholder="পরীক্ষার নাম (2nd Summative)" class="w-full p-2 rounded-lg text-slate-900 text-xs">
+                        <div class="grid grid-cols-2 gap-1.5">
+                            <input type="text" id="examClassInput" placeholder="শ্রেণি (V - X)" class="p-2 rounded-lg text-slate-900 text-xs">
+                            <input type="text" id="examDateInput" placeholder="তারিখ (১০ আগস্ট)" class="p-2 rounded-lg text-slate-900 text-xs">
+                        </div>
+                        <input type="file" id="routineFileInput" accept=".pdf,image/*" class="w-full text-[11px] text-slate-300">
+                        <button class="btn-3d btn-blue w-full text-xs py-2" onclick="addExamRoutine()">+ লাইভ রুটিন প্রকাশ করুন</button>
+                    </div>
+                </div>
+
+                <!-- 6. Result Date, Kanyashree & Logo/Password -->
+                <div class="bg-slate-900 p-5 rounded-2xl border border-pink-500/40 space-y-3">
+                    <h4 class="text-pink-300 font-extrabold text-base border-b border-slate-800 pb-2">🌸 ৬. কন্যাশ্রী, রেজাল্ট ও পাসওয়ার্ড</h4>
+                    
+                    <!-- Kanyashree Upload -->
+                    <div class="space-y-1.5">
+                        <input type="text" id="kanyaDocTitle" placeholder="কন্যাশ্রী শিরোনাম (Kanyashree K1 List)" class="w-full p-2 rounded-lg text-slate-900 text-xs">
+                        <input type="file" id="kanyaFileInput" accept=".xlsx,.xls,.csv,image/*,.pdf" class="w-full text-[11px] text-slate-300">
+                        <button class="btn-3d btn-pink w-full text-xs py-2" onclick="uploadKanyashreeDocument()">+ কন্যাশ্রী পোর্টালে প্রকাশ</button>
+                    </div>
+
+                    <!-- Result Date -->
+                    <div class="border-t border-slate-800 pt-2 space-y-1.5">
+                        <div class="grid grid-cols-2 gap-1.5">
+                            <input type="text" id="resultExamName" placeholder="কোন পরীক্ষা" class="p-1.5 rounded-lg text-slate-900 text-xs">
+                            <input type="text" id="resultDateInput" placeholder="রেজাল্ট তারিখ" class="p-1.5 rounded-lg text-slate-900 text-xs">
+                        </div>
+                        <input type="file" id="resultPdfInput" accept=".pdf,image/*" class="w-full text-[11px] text-slate-300">
+                        <button class="btn-3d btn-purple w-full text-xs py-1.5" onclick="addResultDate()">+ রেজাল্ট ডেট প্রকাশ</button>
+                    </div>
+
+                    <!-- Logo & Main Photo & Password -->
+                    <div class="border-t border-slate-800 pt-2 space-y-1.5 text-xs">
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="text-[10px] text-slate-400">লোগো বদলান:</label>
+                                <input type="file" accept="image/*" onchange="uploadSchoolLogo(event)" class="w-full text-[10px]">
+                            </div>
+                            <div>
+                                <label class="text-[10px] text-slate-400">মূল ছবি বদলান:</label>
+                                <input type="file" accept="image/*" onchange="uploadMainSchoolPhoto(event)" class="w-full text-[10px]">
+                            </div>
+                        </div>
+                        <div class="flex gap-1.5 pt-1">
+                            <input type="password" id="newAdminPass" placeholder="নতুন পাসওয়ার্ড" class="w-full p-1.5 rounded text-slate-900 text-xs">
+                            <input type="password" id="confirmAdminPass" placeholder="আবার লিখুন" class="w-full p-1.5 rounded text-slate-900 text-xs">
+                            <button onclick="changeAdminPassword()" class="bg-emerald-600 px-2.5 rounded font-bold text-xs shrink-0">সেভ</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== FOOTER (Secret Admin Trigger on Copyright Line) ==================== -->
+    <footer class="bg-gradient-to-b from-slate-950 via-indigo-950 to-black text-slate-300 py-10 px-4 mt-12 border-t-4 border-amber-500 text-center space-y-2">
+        <h3 class="font-poppins text-lg sm:text-xl font-extrabold text-amber-300">BALI GRAMIN HIGH SCHOOL (H S)</h3>
+        <p class="text-xs sm:text-sm text-amber-200/80">Govt. Sponsored Higher Secondary School</p>
+        <p id="footer-address" class="text-xs sm:text-sm text-sky-200/80">Bali Palpara, Bali Gokulpur, Dist: Murshidabad, West Bengal - 742302</p>
+        <div class="flex flex-wrap justify-center gap-3 pt-2 text-xs text-slate-400">
+            <span>UDISE: <strong id="footer-udise" class="text-amber-300">19071004203</strong></span>
+            <span>•</span>
+            <span>WBBSE Index: <strong id="footer-index" class="text-emerald-300">M1-118</strong></span>
+        </div>
+        <p id="secret-admin-trigger" onclick="handleSecretAdminTap()" class="pt-4 text-xs text-slate-500 select-none cursor-default">
+            © ২০২৬ সর্বস্বত্ব সংরক্ষিত | BALI GRAMIN HIGH SCHOOL (H S)
+        </p>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        const FIREBASE_DB_URL = "https://bghs-1234-default-rtdb.asia-southeast1.firebasedatabase.app";
+        let isAdminLoggedIn = false;
+        let currentAdminPassword = localStorage.getItem('bghs_admin_pass') || "bghs2026";
+        let secretTapCount = 0;
+        let secretTapTimer = null;
+
+        // Default Structured Data for School Meta, Staff, Holidays, and Streams
+        const DEFAULT_META = {
+            udise: "19071004203",
+            wbbseIndex: "M1-118",
+            hsCode: "108112",
+            phone: "+91 97325 12345",
+            email: "baligraminhighschool@gmail.com",
+            officeTime: "১০:৩০ - ৪:০০",
+            classTime: "১০:৪৫ - ৪:৩০",
+            tiffinTime: "১:৩০ - ২:১০",
+            hmRole: "প্রধান শিক্ষক / ভারপ্রাপ্ত শিক্ষক",
+            hmName: "শ্রী অরূপ কুমার চক্রবর্তী",
+            // ONLY Teacher Names (No Photo, No Qualification)
+            teachers: [
+                "শ্রী দেবাশীষ মুখার্জী",
+                "শ্রীমতী সুমিত্রা সেনগুপ্ত",
+                "শ্রী তপন কুমার মণ্ডল",
+                "শ্রী মহম্মদ রফিকুল ইসলাম",
+                "শ্রীমতী অনন্যা চ্যাটার্জী",
+                "শ্রী সুজিত কুমার দাস",
+                "শ্রীমতী মধুমিতা সরকার",
+                "শ্রী প্রসেনজিৎ ভট্টাচার্য"
+            ],
+            // Separate Clerk List
+            clerks: [
+                "শ্রী সঞ্জয় কুমার ঘোষ (প্রধান করণিক)",
+                "শ্রী রাজীব দত্ত"
+            ],
+            // Separate Peon List
+            peons: [
+                "শ্রী হরিপদ প্রামাণিক",
+                "শ্রীমতী সাবিত্রী বিবি"
+            ],
+            // Holiday List
+            holidays: [
+                { occasion: "নেতাজি সুভাষচন্দ্র বসুর জন্মজয়ন্তী", date: "২৩ জানুয়ারি", days: "১ দিন" },
+                { occasion: "প্রজাতন্ত্র দিবস ও সরস্বতী পূজা", date: "২৬ জানুয়ারি", days: "২ দিন" },
+                { occasion: "দোলযাত্রা ও হোলি", date: "১৪ - ১৫ মার্চ", days: "২ দিন" },
+                { occasion: "গ্রীষ্মাবকাশ (Summer Vacation)", date: "মে - জুন মাস", days: "পর্ষদ নির্দেশিত" },
+                { occasion: "স্বাধীনতা দিবস", date: "১৫ আগস্ট", days: "১ দিন" },
+                { occasion: "শারদীয়া দুর্গাপূজা ও লক্ষ্মীপূজা", date: "অক্টোবর মাস", days: "২৫ দিন" }
+            ],
+            // Streams: Science & Commerce excluded by default; Admin can add later
+            streams: [
+                {
+                    title: "মাধ্যমিক বিভাগ (পঞ্চম - দশম শ্রেণি)",
+                    badge: "WBBSE (Class V - X)",
+                    subjects: ["বাংলা", "ইংরেজি", "গণিত", "ভৌত বিজ্ঞান", "জীবন বিজ্ঞান", "ইতিহাস", "ভূগোল", "আইসিটি কম্পিউটার"]
+                },
+                {
+                    title: "উচ্চমাধ্যমিক - কলা বিভাগ (একাদশ ও দ্বাদশ শ্রেণি)",
+                    badge: "WBCHSE (Arts Stream)",
+                    subjects: ["বাংলা", "ইংরেজি", "ইতিহাস", "ভূগোল", "রাষ্ট্রবিজ্ঞান", "দর্শন", "সংস্কৃত", "শিক্ষাবিজ্ঞান"]
+                }
+            ]
+        };
+
+        let schoolMeta = JSON.parse(localStorage.getItem('bghs_school_meta_v2')) || JSON.parse(JSON.stringify(DEFAULT_META));
+
+        // Custom Toast Notification (No alert())
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toast-notification');
+            const textEl = document.getElementById('toast-text');
+            const iconEl = document.getElementById('toast-icon');
+            textEl.textContent = message;
+            iconEl.className = isError
+                ? "fa-solid fa-circle-exclamation text-rose-400 text-xl"
+                : "fa-solid fa-circle-check text-emerald-400 text-xl";
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3500);
+        }
+
+        // Custom Confirm Dialog (No confirm())
+        function askConfirm(message, onConfirm) {
+            const modal = document.getElementById('custom-confirm-modal');
+            document.getElementById('confirm-modal-msg').textContent = message;
+            modal.classList.remove('hidden');
+
+            const okBtn = document.getElementById('confirm-ok-btn');
+            const cancelBtn = document.getElementById('confirm-cancel-btn');
+
+            const cleanup = () => {
+                modal.classList.add('hidden');
+                okBtn.onclick = null;
+                cancelBtn.onclick = null;
+            };
+
+            okBtn.onclick = () => {
+                cleanup();
+                onConfirm();
+            };
+            cancelBtn.onclick = cleanup;
+        }
+
+        // Secret Admin Trigger (5 taps on copyright line)
+        function handleSecretAdminTap() {
+            secretTapCount++;
+            clearTimeout(secretTapTimer);
+            if (secretTapCount >= 5) {
+                secretTapCount = 0;
+                openAdminLogin();
+            } else {
+                secretTapTimer = setTimeout(() => {
+                    secretTapCount = 0;
+                }, 2000);
+            }
+        }
+
+        // Keyboard shortcut Ctrl + Shift + A
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
+                e.preventDefault();
+                openAdminLogin();
+            }
+        });
+
+        function isFirebaseReady() {
+            return FIREBASE_DB_URL && FIREBASE_DB_URL.startsWith("https://");
+        }
+
+        function setLogoImage(dataUrl) {
+            const img = document.getElementById('school-logo-img');
+            img.onerror = null;
+            img.src = dataUrl;
+            img.style.display = 'block';
+            document.getElementById('logo-placeholder-text').style.display = 'none';
+        }
+
+        function showPage(pageId, element) {
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+            const targetSection = document.getElementById('page-' + pageId);
+            if (targetSection) targetSection.classList.add('active');
+            
+            document.querySelectorAll('nav ul li a').forEach(a => a.classList.remove('active-tab'));
+            if (element) element.classList.add('active-tab');
+            else if (pageId === 'home') document.getElementById('nav-home').classList.add('active-tab');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Open Secret Admin Login Modal
+        async function openAdminLogin() {
+            if (isFirebaseReady()) {
+                try {
+                    const res = await fetch(`${FIREBASE_DB_URL}/settings/adminPass.json`);
+                    const cloudPass = await res.json();
+                    if (cloudPass) currentAdminPassword = cloudPass;
+                } catch(e) {}
+            }
+            document.getElementById('admin-pass-field').value = '';
+            document.getElementById('admin-login-err').classList.add('hidden');
+            document.getElementById('admin-login-modal').classList.remove('hidden');
+        }
+
+        function closeAdminLoginModal() {
+            document.getElementById('admin-login-modal').classList.add('hidden');
+        }
+
+        function submitAdminLogin(e) {
+            e.preventDefault();
+            const pass = document.getElementById('admin-pass-field').value;
+            if (pass === currentAdminPassword) {
+                isAdminLoggedIn = true;
+                closeAdminLoginModal();
+                document.getElementById("admin-panel").classList.remove('hidden');
+                document.getElementById("floating-admin-bar").classList.remove('hidden');
+                populateAdminMetaFields();
+                renderStructuredSections();
+                loadAllLiveData();
+                document.getElementById("admin-panel").scrollIntoView({ behavior: 'smooth' });
+
+                const statusEl = document.getElementById("firebase-status-msg");
+                if (isFirebaseReady()) {
+                    statusEl.innerHTML = "✅ <strong>Admin Mode Active:</strong> এখন আপনি লিস্টের লুকানো কলাম (Mobile/Class) দেখতে পাবেন এবং যেকোনো তথ্য এডিট ও ডিলিট করতে পারবেন।";
+                }
+                showToast("অ্যাডমিন লগইন সফল হয়েছে!");
+            } else {
+                document.getElementById('admin-login-err').classList.remove('hidden');
+            }
+        }
+
+        function closeAdmin() {
+            isAdminLoggedIn = false;
+            document.getElementById("admin-panel").classList.add('hidden');
+            document.getElementById("floating-admin-bar").classList.add('hidden');
+            renderStructuredSections();
+            loadAllLiveData();
+            showToast("অ্যাডমিন লগআউট সম্পন্ন হয়েছে।");
+        }
+
+        // Save School Meta to LocalStorage & Firebase
+        async function syncSchoolMeta() {
+            localStorage.setItem('bghs_school_meta_v2', JSON.stringify(schoolMeta));
+            renderStructuredSections();
+            if (isAdminLoggedIn) populateAdminMetaFields();
+            if (isFirebaseReady()) {
+                await saveToFirebase("settings/schoolMeta", schoolMeta, "PUT");
+            }
+        }
+
+        // Render Structured Sections (Codes, Timings, HM/TIC, Teachers ONLY Names, Clerk & Peon, Holidays, Streams)
+        function renderStructuredSections() {
+            // Top & Footer Codes
+            document.getElementById('top-udise').textContent = schoolMeta.udise;
+            document.getElementById('card-udise').textContent = schoolMeta.udise;
+            document.getElementById('footer-udise').textContent = schoolMeta.udise;
+
+            document.getElementById('top-index').textContent = schoolMeta.wbbseIndex;
+            document.getElementById('card-index').textContent = schoolMeta.wbbseIndex;
+            document.getElementById('footer-index').textContent = schoolMeta.wbbseIndex;
+
+            document.getElementById('top-hscode').textContent = schoolMeta.hsCode;
+
+            // Phone & Email
+            document.getElementById('top-phone').textContent = schoolMeta.phone;
+            document.getElementById('top-phone-link').href = `tel:${schoolMeta.phone}`;
+            document.getElementById('office-phone-display').textContent = schoolMeta.phone;
+
+            document.getElementById('top-email').textContent = schoolMeta.email;
+            document.getElementById('top-email-link').href = `mailto:${schoolMeta.email}`;
+            document.getElementById('office-email-display').textContent = schoolMeta.email;
+
+            // Timings
+            document.getElementById('header-office-time').textContent = schoolMeta.officeTime;
+            document.getElementById('header-class-time').textContent = schoolMeta.classTime;
+            document.getElementById('header-tiffin-time').textContent = schoolMeta.tiffinTime;
+            document.getElementById('card-class-time').textContent = `ক্লাস: ${schoolMeta.classTime} | অফিস: ${schoolMeta.officeTime}`;
+            document.getElementById('card-tiffin-time').textContent = `দুপুর ${schoolMeta.tiffinTime}`;
+
+            // HM / TIC
+            document.getElementById('home-hm-role').textContent = schoolMeta.hmRole;
+            document.getElementById('home-hm-name').textContent = schoolMeta.hmName;
+            document.getElementById('staff-page-hm-role').textContent = schoolMeta.hmRole;
+            document.getElementById('staff-page-hm-name').textContent = schoolMeta.hmName;
+
+            // Teachers (ONLY Names - No Photo, No Qualification)
+            document.getElementById('home-teacher-count').textContent = `${schoolMeta.teachers.length} জন অভিজ্ঞ শিক্ষক`;
+            document.getElementById('staff-teacher-count').textContent = `${schoolMeta.teachers.length} জন`;
+            document.getElementById('staff-teachers-list').innerHTML = schoolMeta.teachers.map((name, i) => `
+                <div class="flex items-center justify-between bg-gradient-to-r from-indigo-50/80 to-purple-50/80 border border-indigo-200 px-4 py-3 rounded-2xl">
+                    <div class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-indigo-600 to-purple-600 text-white text-xs font-extrabold flex items-center justify-center shrink-0">${i + 1}</span>
+                        <span class="font-bold text-indigo-950 text-sm sm:text-base">${name}</span>
+                    </div>
+                    ${isAdminLoggedIn ? `<button onclick="deleteTeacherName(${i})" class="text-rose-600 hover:bg-rose-100 p-1.5 rounded-lg text-xs"><i class="fa-solid fa-trash"></i></button>` : ''}
+                </div>
+            `).join('');
+
+            // Clerks (Separate)
+            document.getElementById('staff-clerks-list').innerHTML = schoolMeta.clerks.map((name, i) => `
+                <div class="flex items-center justify-between bg-teal-50/80 border border-teal-200 px-3.5 py-2.5 rounded-xl">
+                    <span class="font-bold text-teal-950 text-sm"><i class="fa-solid fa-user-check text-teal-600 mr-1.5"></i> ${name}</span>
+                    ${isAdminLoggedIn ? `<button onclick="deleteClerkName(${i})" class="text-rose-600 hover:bg-rose-100 p-1 rounded text-xs"><i class="fa-solid fa-trash"></i></button>` : ''}
+                </div>
+            `).join('');
+
+            // Peons (Separate)
+            document.getElementById('staff-peons-list').innerHTML = schoolMeta.peons.map((name, i) => `
+                <div class="flex items-center justify-between bg-amber-50/80 border border-amber-200 px-3.5 py-2.5 rounded-xl">
+                    <span class="font-bold text-amber-950 text-sm"><i class="fa-solid fa-user text-amber-600 mr-1.5"></i> ${name}</span>
+                    ${isAdminLoggedIn ? `<button onclick="deletePeonName(${i})" class="text-rose-600 hover:bg-rose-100 p-1 rounded text-xs"><i class="fa-solid fa-trash"></i></button>` : ''}
+                </div>
+            `).join('');
+
+            // Holidays
+            document.getElementById('holiday-list-tbody').innerHTML = schoolMeta.holidays.map((h, i) => `
+                <tr class="hover:bg-rose-50/50">
+                    <td class="p-3 font-bold text-rose-950">${h.occasion}</td>
+                    <td class="p-3 text-slate-700 font-semibold text-xs sm:text-sm">${h.date}</td>
+                    <td class="p-3 text-center">
+                        <span class="inline-flex items-center gap-1.5 bg-rose-100 text-rose-800 text-xs font-bold px-2.5 py-1 rounded-full">
+                            ${h.days}
+                            ${isAdminLoggedIn ? `<button onclick="deleteHolidayItem(${i})" class="no-print text-rose-700 hover:text-rose-950 ml-1"><i class="fa-solid fa-xmark"></i></button>` : ''}
+                        </span>
+                    </td>
+                </tr>
+            `).join('');
+
+            // Academics Streams (Arts only by default; Science/Commerce only if Admin adds them)
+            document.getElementById('academics-streams-grid').innerHTML = schoolMeta.streams.map((st, i) => {
+                const isTeal = i % 2 === 1;
+                return `
+                    <div class="bg-gradient-to-br ${isTeal ? 'from-white to-teal-50/70 border-teal-200' : 'from-white to-indigo-50/70 border-indigo-200'} rounded-2xl p-6 shadow-md border">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-full text-xs font-extrabold ${isTeal ? 'bg-teal-100 text-teal-800' : 'bg-indigo-100 text-indigo-800'}">${st.badge}</span>
+                            ${isAdminLoggedIn ? `<button onclick="deleteAcademicStream(${i})" class="text-xs text-rose-600 font-bold hover:underline">বিভাগ মুছুন</button>` : ''}
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-extrabold ${isTeal ? 'text-teal-950' : 'text-indigo-950'} mb-3">${st.title}</h3>
+                        <div class="flex flex-wrap gap-2">
+                            ${st.subjects.map(sub => `<span class="px-3 py-1 rounded-xl text-xs font-bold border ${isTeal ? 'bg-teal-50 text-teal-900 border-teal-200' : 'bg-indigo-50 text-indigo-900 border-indigo-200'}">${sub}</span>`).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function populateAdminMetaFields() {
+            document.getElementById('admin-udise').value = schoolMeta.udise;
+            document.getElementById('admin-index').value = schoolMeta.wbbseIndex;
+            document.getElementById('admin-hscode').value = schoolMeta.hsCode;
+            document.getElementById('admin-phone').value = schoolMeta.phone;
+            document.getElementById('admin-email').value = schoolMeta.email;
+            document.getElementById('admin-office-time').value = schoolMeta.officeTime;
+            document.getElementById('admin-class-time').value = schoolMeta.classTime;
+            document.getElementById('admin-tiffin-time').value = schoolMeta.tiffinTime;
+
+            document.getElementById('admin-hm-role').value = schoolMeta.hmRole;
+            document.getElementById('admin-hm-name').value = schoolMeta.hmName;
+
+            document.getElementById('admin-teachers-mini-list').innerHTML = schoolMeta.teachers.map((t, i) => `
+                <div class="flex justify-between items-center bg-slate-900 px-2 py-1 rounded">
+                    <span>${i + 1}. ${t}</span>
+                    <button onclick="deleteTeacherName(${i})" class="text-rose-400 font-bold">× মুছুন</button>
+                </div>
+            `).join('');
+
+            document.getElementById('admin-clerks-mini-list').innerHTML = schoolMeta.clerks.map((c, i) => `
+                <div class="flex justify-between items-center bg-slate-900 px-2 py-1 rounded">
+                    <span class="truncate">${c}</span>
+                    <button onclick="deleteClerkName(${i})" class="text-rose-400 font-bold ml-1">×</button>
+                </div>
+            `).join('');
+
+            document.getElementById('admin-peons-mini-list').innerHTML = schoolMeta.peons.map((p, i) => `
+                <div class="flex justify-between items-center bg-slate-900 px-2 py-1 rounded">
+                    <span class="truncate">${p}</span>
+                    <button onclick="deletePeonName(${i})" class="text-rose-400 font-bold ml-1">×</button>
+                </div>
+            `).join('');
+
+            document.getElementById('admin-holidays-mini-list').innerHTML = schoolMeta.holidays.map((h, i) => `
+                <div class="flex justify-between items-center bg-slate-900 px-2 py-1 rounded">
+                    <span class="truncate">${h.occasion} (${h.date})</span>
+                    <button onclick="deleteHolidayItem(${i})" class="text-rose-400 font-bold ml-1">×</button>
+                </div>
+            `).join('');
+
+            document.getElementById('admin-streams-mini-list').innerHTML = schoolMeta.streams.map((s, i) => `
+                <div class="flex justify-between items-center bg-slate-900 px-2 py-1 rounded">
+                    <span class="truncate">${s.title}</span>
+                    <button onclick="deleteAcademicStream(${i})" class="text-rose-400 font-bold ml-1">×</button>
+                </div>
+            `).join('');
+        }
+
+        // Admin Actions for Meta, Staff, Holidays, Streams
+        async function saveSchoolMetaSettings() {
+            schoolMeta.udise = document.getElementById('admin-udise').value.trim();
+            schoolMeta.wbbseIndex = document.getElementById('admin-index').value.trim();
+            schoolMeta.hsCode = document.getElementById('admin-hscode').value.trim();
+            schoolMeta.phone = document.getElementById('admin-phone').value.trim();
+            schoolMeta.email = document.getElementById('admin-email').value.trim();
+            schoolMeta.officeTime = document.getElementById('admin-office-time').value.trim();
+            schoolMeta.classTime = document.getElementById('admin-class-time').value.trim();
+            schoolMeta.tiffinTime = document.getElementById('admin-tiffin-time').value.trim();
+            await syncSchoolMeta();
+            showToast("✔ স্কুলের কোড, সময় ও যোগাযোগের তথ্য আপডেট হয়েছে!");
+        }
+
+        async function saveHmDetails() {
+            schoolMeta.hmRole = document.getElementById('admin-hm-role').value;
+            schoolMeta.hmName = document.getElementById('admin-hm-name').value.trim();
+            await syncSchoolMeta();
+            showToast("✔ HM / TIC-এর তথ্য আপডেট হয়েছে!");
+        }
+
+        async function addTeacherName() {
+            const inp = document.getElementById('admin-new-teacher');
+            const val = inp.value.trim();
+            if (!val) return;
+            schoolMeta.teachers.push(val);
+            inp.value = '';
+            await syncSchoolMeta();
+            showToast("✔ শিক্ষকের নাম যোগ করা হয়েছে!");
+        }
+
+        async function deleteTeacherName(idx) {
+            schoolMeta.teachers.splice(idx, 1);
+            await syncSchoolMeta();
+            showToast("শিক্ষকের নাম মুছে ফেলা হয়েছে।");
+        }
+
+        async function addClerkName() {
+            const inp = document.getElementById('admin-new-clerk');
+            const val = inp.value.trim();
+            if (!val) return;
+            schoolMeta.clerks.push(val);
+            inp.value = '';
+            await syncSchoolMeta();
+            showToast("✔ করণিক (Clerk)-এর নাম যোগ হয়েছে!");
+        }
+
+        async function deleteClerkName(idx) {
+            schoolMeta.clerks.splice(idx, 1);
+            await syncSchoolMeta();
+            showToast("করণিকের নাম মুছে ফেলা হয়েছে।");
+        }
+
+        async function addPeonName() {
+            const inp = document.getElementById('admin-new-peon');
+            const val = inp.value.trim();
+            if (!val) return;
+            schoolMeta.peons.push(val);
+            inp.value = '';
+            await syncSchoolMeta();
+            showToast("✔ পিওনের নাম যোগ হয়েছে!");
+        }
+
+        async function deletePeonName(idx) {
+            schoolMeta.peons.splice(idx, 1);
+            await syncSchoolMeta();
+            showToast("পিওনের নাম মুছে ফেলা হয়েছে।");
+        }
+
+        async function addHolidayItem() {
+            const occasion = document.getElementById('admin-holiday-occasion').value.trim();
+            const date = document.getElementById('admin-holiday-date').value.trim();
+            const days = document.getElementById('admin-holiday-days').value.trim() || "১ দিন";
+            if (!occasion || !date) return showToast("ছুটির উপলক্ষ ও তারিখ লিখুন!", true);
+            schoolMeta.holidays.push({ occasion, date, days });
+            document.getElementById('admin-holiday-occasion').value = '';
+            document.getElementById('admin-holiday-date').value = '';
+            document.getElementById('admin-holiday-days').value = '';
+            await syncSchoolMeta();
+            showToast("✔ নতুন ছুটি যোগ করা হয়েছে!");
+        }
+
+        async function deleteHolidayItem(idx) {
+            schoolMeta.holidays.splice(idx, 1);
+            await syncSchoolMeta();
+            showToast("ছুটি মুছে ফেলা হয়েছে।");
+        }
+
+        async function addAcademicStream() {
+            const title = document.getElementById('admin-stream-title').value.trim();
+            const subs = document.getElementById('admin-stream-subjects').value.trim();
+            if (!title || !subs) return showToast("বিভাগের নাম ও বিষয় লিখুন!", true);
+            schoolMeta.streams.push({
+                title,
+                badge: "WBCHSE (XI - XII)",
+                subjects: subs.split(',').map(s => s.trim()).filter(Boolean)
+            });
+            document.getElementById('admin-stream-title').value = '';
+            document.getElementById('admin-stream-subjects').value = '';
+            await syncSchoolMeta();
+            showToast("✔ নতুন বিভাগ সফলভাবে যোগ হয়েছে!");
+        }
+
+        async function deleteAcademicStream(idx) {
+            schoolMeta.streams.splice(idx, 1);
+            await syncSchoolMeta();
+            showToast("বিভাগটি মুছে ফেলা হয়েছে।");
+        }
+
+        function printHolidayAndRoutine() {
+            const area = document.getElementById('holiday-routine-print-area');
+            area.id = 'print-target';
+            window.print();
+            area.id = 'holiday-routine-print-area';
+        }
+
+        // ==================== FIREBASE & PORTAL FUNCTIONS ====================
+
+        async function changeAdminPassword() {
+            const p1 = document.getElementById('newAdminPass').value.trim();
+            const p2 = document.getElementById('confirmAdminPass').value.trim();
+            if (!p1 || p1.length < 4) return showToast("পাসওয়ার্ড কমপক্ষে ৪ অক্ষরের হতে হবে!", true);
+            if (p1 !== p2) return showToast("❌ দুটি পাসওয়ার্ড মিলছে না!", true);
+
+            currentAdminPassword = p1;
+            localStorage.setItem('bghs_admin_pass', p1);
+            if (isFirebaseReady()) {
+                await saveToFirebase("settings/adminPass", p1, "PUT");
+            }
+            document.getElementById('newAdminPass').value = '';
+            document.getElementById('confirmAdminPass').value = '';
+            showToast("✔ অ্যাডমিন পাসওয়ার্ড সফলভাবে পরিবর্তন হয়েছে!");
+        }
+
+        async function editSchoolTexts() {
+            const currentAbout = document.getElementById('display-about-text').innerText;
+            const newAbout = prompt("বিদ্যালয় পরিচিতি (About School) এডিট করুন:", currentAbout);
+            if (newAbout !== null && newAbout.trim() !== "") {
+                document.getElementById('display-about-text').innerHTML = `<p>${newAbout.replace(/\n/g, '<br>')}</p>`;
+                if (isFirebaseReady()) await saveToFirebase("settings/aboutText", newAbout, "PUT");
+            }
+
+            const currentOffice = document.getElementById('display-office-text').innerText;
+            const newOffice = prompt("অফিস ও যোগাযোগের তথ্য এডিট করুন:", currentOffice);
+            if (newOffice !== null && newOffice.trim() !== "") {
+                document.getElementById('display-office-text').innerHTML = `<p>${newOffice.replace(/\n/g, '<br>')}</p>`;
+                if (isFirebaseReady()) await saveToFirebase("settings/officeText", newOffice, "PUT");
+            }
+            showToast("✔ তথ্য আপডেট হয়েছে!");
+        }
+
+        function compressImage(file, maxWidth, callback) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    let width = img.width;
+                    let height = img.height;
+                    if (width > maxWidth) {
+                        height = Math.round((height * maxWidth) / width);
+                        width = maxWidth;
+                    }
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+                    callback(canvas.toDataURL('image/jpeg', 0.82));
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function saveToFirebase(path, dataObj, method = "POST") {
+            if (!isFirebaseReady()) return false;
+            try {
+                const res = await fetch(`${FIREBASE_DB_URL}/${path}.json`, {
+                    method: method,
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(dataObj)
+                });
+                return res.ok;
+            } catch (err) {
+                return false;
+            }
+        }
+
+        function deleteFromFirebase(path) {
+            if (!isFirebaseReady()) return;
+            askConfirm("আপনি কি নিশ্চিতভাবে এটি মুছে ফেলতে চান?", async () => {
+                await fetch(`${FIREBASE_DB_URL}/${path}.json`, { method: "DELETE" });
+                loadAllLiveData();
+                showToast("তথ্য মুছে ফেলা হয়েছে।");
+            });
+        }
+
+        async function editNoticeItem(id, oldDate, oldText) {
+            const newDate = prompt("তারিখ পরিবর্তন করুন:", oldDate);
+            if (newDate === null) return;
+            const newText = prompt("নোটিশের লেখা পরিবর্তন করুন:", oldText);
+            if (newText === null) return;
+
+            await saveToFirebase(`notices/${id}`, { date: newDate, text: newText, createdAt: Date.now() }, "PUT");
+            loadAllLiveData();
+            showToast("✔ নোটিশ আপডেট হয়েছে!");
+        }
+
+        async function editExamItem(id, oldName, oldCls, oldDate) {
+            const name = prompt("পরীক্ষার নাম:", oldName);
+            if (name === null) return;
+            const cls = prompt("শ্রেণি:", oldCls);
+            if (cls === null) return;
+            const date = prompt("শুরুর তারিখ:", oldDate);
+            if (date === null) return;
+
+            await saveToFirebase(`exams/${id}`, { name, cls, date, createdAt: Date.now() }, "PATCH");
+            loadAllLiveData();
+            showToast("✔ পরীক্ষার রুটিন আপডেট হয়েছে!");
+        }
+
+        function uploadSchoolLogo(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            compressImage(file, 350, async function(dataUrl) {
+                setLogoImage(dataUrl);
+                localStorage.setItem('bghs_logo', dataUrl);
+                await saveToFirebase("settings/logo", { url: dataUrl }, "PUT");
+                showToast("✔ স্কুলের লোগো আপডেট হয়েছে!");
+            });
+        }
+
+        function uploadMainSchoolPhoto(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            compressImage(file, 1100, async function(dataUrl) {
+                document.getElementById('main-school-photo').src = dataUrl;
+                localStorage.setItem('bghs_main_photo', dataUrl);
+                await saveToFirebase("settings/mainPhoto", { url: dataUrl }, "PUT");
+                showToast("✔ হোম পেজে স্কুলের মূল ছবি আপডেট হয়েছে!");
+            });
+        }
+
+        function formatDisplayDate(isoDate) {
+            if (!isoDate) return "";
+            const parts = isoDate.split('-');
+            if (parts.length !== 3) return isoDate;
+            const months = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"];
+            const mIndex = parseInt(parts[1], 10) - 1;
+            return `${parts[2]} ${months[mIndex] || parts[1]}, ${parts[0]}`;
+        }
+
+        function uploadProgramPhotos() {
+            const fileInput = document.getElementById('programPhotoInput');
+            const caption = document.getElementById('photoCaption').value.trim() || "বিদ্যালয়ের বিশেষ অনুষ্ঠান";
+            const subCaption = document.getElementById('photoSubCaption').value.trim() || "";
+            const rawDate = document.getElementById('photoDate').value;
+
+            if (!rawDate) return showToast("দয়া করে অনুষ্ঠানের তারিখ সিলেক্ট করুন!", true);
+            if (!fileInput.files || fileInput.files.length === 0) return showToast("দয়া করে অন্তত একটি ছবি সিলেক্ট করুন!", true);
+
+            const formattedDate = formatDisplayDate(rawDate);
+            const files = Array.from(fileInput.files);
+            let uploadedCount = 0;
+
+            files.forEach(file => {
+                compressImage(file, 900, async function(dataUrl) {
+                    const galObj = { 
+                        url: dataUrl, 
+                        caption: caption, 
+                        subCaption: subCaption,
+                        date: formattedDate, 
+                        rawDate: rawDate,
+                        createdAt: Date.now() 
+                    };
+                    if (isFirebaseReady()) {
+                        await saveToFirebase("gallery", galObj, "POST");
+                    } else {
+                        renderGalleryCard(null, galObj);
+                        updateGalleryDateFilterOptions();
+                    }
+                    uploadedCount++;
+                    if (uploadedCount === files.length) {
+                        document.getElementById('photoCaption').value = '';
+                        document.getElementById('photoSubCaption').value = '';
+                        document.getElementById('photoDate').value = '';
+                        fileInput.value = '';
+                        loadAllLiveData();
+                        showToast(`✔ তারিখ (${formattedDate}) সহ ${uploadedCount}টি ছবি গ্যালারিতে সেভ হয়েছে!`);
+                    }
+                });
+            });
+        }
+
+        function renderGalleryCard(id, item) {
+            const grid = document.getElementById('school-gallery-grid');
+            const div = document.createElement('div');
+            div.className = 'gallery-item bg-white rounded-2xl overflow-hidden shadow-md border border-slate-200 flex flex-col';
+            const dateVal = item.date || "সাধারণ";
+            div.setAttribute('data-date', dateVal);
+
+            const dateHtml = item.date ? `<div><span class="inline-block bg-blue-50 text-blue-700 border border-blue-200 px-2.5 py-0.5 rounded-full text-xs font-bold mb-1">📅 ${item.date}</span></div>` : '';
+            const subCapHtml = item.subCaption ? `<span class="text-xs text-slate-500 block mt-1">${item.subCaption}</span>` : '';
+            const adminBtns = (isAdminLoggedIn && id) ? `
+                <div class="mt-3 pt-2 border-t border-dashed border-slate-300 flex justify-center gap-2">
+                    <button class="bg-sky-600 text-white px-2.5 py-1 rounded text-xs font-bold" onclick="editGalleryCaption('${id}', '${item.caption.replace(/'/g, "\\'")}', '${(item.subCaption || '').replace(/'/g, "\\'")}')">Edit Caption</button>
+                    <button class="bg-rose-600 text-white px-2.5 py-1 rounded text-xs font-bold" onclick="deleteFromFirebase('gallery/${id}')">Delete</button>
+                </div>` : '';
+
+            div.innerHTML = `
+                <img src="${item.url}" alt="School Program" class="w-full h-56 object-cover">
+                <div class="p-4 text-center flex-1 flex flex-col justify-between">
+                    <div>
+                        ${dateHtml}
+                        <p class="font-bold text-slate-900 text-base">${item.caption}</p>
+                        ${subCapHtml}
+                    </div>
+                    ${adminBtns}
+                </div>`;
+            grid.prepend(div);
+        }
+
+        function updateGalleryDateFilterOptions() {
+            const select = document.getElementById('galleryDateFilter');
+            if (!select) return;
+            const currentVal = select.value;
+            const items = document.querySelectorAll('#school-gallery-grid .gallery-item');
+            const datesSet = new Set();
+
+            items.forEach(item => {
+                const d = item.getAttribute('data-date');
+                if (d && d !== 'DEFAULT') datesSet.add(d);
+            });
+
+            select.innerHTML = '<option value="ALL">সকল তারিখের প্রোগ্রাম দেখুন</option>';
+            datesSet.forEach(d => {
+                const opt = document.createElement('option');
+                opt.value = d;
+                opt.textContent = `📅 ${d}`;
+                select.appendChild(opt);
+            });
+            if (Array.from(datesSet).includes(currentVal)) {
+                select.value = currentVal;
+            }
+        }
+
+        function filterGalleryByDate() {
+            const selected = document.getElementById('galleryDateFilter').value;
+            const items = document.querySelectorAll('#school-gallery-grid .gallery-item');
+            items.forEach(item => {
+                const d = item.getAttribute('data-date');
+                item.style.display = (selected === 'ALL' || d === selected) ? 'flex' : 'none';
+            });
+        }
+
+        async function editGalleryCaption(id, oldCap, oldSubCap) {
+            const newCap = prompt("অনুষ্ঠানের শিরোনাম পরিবর্তন করুন:", oldCap);
+            if (newCap === null) return;
+            const newSubCap = prompt("বিস্তারিত ক্যাপশন পরিবর্তন করুন:", oldSubCap);
+            if (newSubCap === null) return;
+
+            await saveToFirebase(`gallery/${id}`, { caption: newCap.trim(), subCaption: newSubCap.trim() }, "PATCH");
+            loadAllLiveData();
+            showToast("✔ গ্যালারি ক্যাপশন আপডেট হয়েছে!");
+        }
+
+        async function addNotice() {
+            const date = document.getElementById('newNoticeDate').value.trim();
+            const text = document.getElementById('newNoticeText').value.trim();
+            if (!date || !text) return showToast("তারিখ ও নোটিশ লিখুন!", true);
+
+            const noticeData = { date, text, createdAt: Date.now() };
+            if (isFirebaseReady()) {
+                await saveToFirebase("notices", noticeData, "POST");
+                loadAllLiveData();
+            } else {
+                renderNoticeItem(null, noticeData);
+            }
+            document.getElementById('newNoticeDate').value = '';
+            document.getElementById('newNoticeText').value = '';
+            showToast("✔ নতুন নোটিশ প্রকাশিত হয়েছে!");
+        }
+
+        function renderNoticeItem(id, item) {
+            const ul = document.getElementById('notice-board-list');
+            const li = document.createElement('li');
+            li.className = 'p-3 bg-amber-50/60 border border-amber-200 border-l-4 border-l-amber-500 rounded-xl flex justify-between items-start gap-2 flex-wrap text-sm text-slate-800';
+            const adminBtns = (isAdminLoggedIn && id) ? `
+                <div class="flex gap-1">
+                    <button class="bg-sky-600 text-white px-2 py-0.5 rounded text-xs font-bold" onclick="editNoticeItem('${id}', '${item.date}', '${item.text.replace(/'/g, "\\'")}')">Edit</button>
+                    <button class="bg-rose-600 text-white px-2 py-0.5 rounded text-xs font-bold" onclick="deleteFromFirebase('notices/${id}')">Delete</button>
+                </div>` : '';
+            li.innerHTML = `<div class="flex-1"><span class="bg-gradient-to-r from-blue-800 to-indigo-700 text-white px-2.5 py-0.5 rounded-full text-xs font-bold mr-2">${item.date}</span> ${item.text}</div> ${adminBtns}`;
+            ul.prepend(li);
+        }
+
+        function appendToTicker(message) {
+            const ticker = document.getElementById('scrolling-notice-ticker');
+            const span = document.createElement('span');
+            span.className = 'mr-14 inline-block';
+            span.innerHTML = `<span class="bg-white text-red-700 text-[11px] font-extrabold px-2 py-0.5 rounded-full mr-2">NEW</span> ${message}`;
+            ticker.prepend(span);
+        }
+
+        async function addExamRoutine() {
+            const name = document.getElementById('examNameInput').value.trim();
+            const cls = document.getElementById('examClassInput').value.trim();
+            const date = document.getElementById('examDateInput').value.trim();
+            const fileInput = document.getElementById('routineFileInput');
+            if (!name || !cls || !date) return showToast("সব তথ্য দিন!", true);
+
+            const saveExam = async (fileDataUrl, fileName) => {
+                const examData = { name, cls, date, fileUrl: fileDataUrl || "", fileName: fileName || "", createdAt: Date.now() };
+                if (isFirebaseReady()) {
+                    await saveToFirebase("exams", examData, "POST");
+                    loadAllLiveData();
+                } else {
+                    renderExamRow(null, examData);
+                }
+                document.getElementById('examNameInput').value = '';
+                document.getElementById('examClassInput').value = '';
+                document.getElementById('examDateInput').value = '';
+                fileInput.value = '';
+                showToast("✔ পরীক্ষার রুটিন প্রকাশিত হয়েছে!");
+            };
+
+            if (fileInput.files && fileInput.files[0]) {
+                const f = fileInput.files[0];
+                const reader = new FileReader();
+                reader.onload = (e) => saveExam(e.target.result, f.name);
+                reader.readAsDataURL(f);
+            } else {
+                saveExam("", "");
+            }
+        }
+
+        function renderExamRow(id, item) {
+            const tbody = document.getElementById('exam-routine-tbody');
+            const fullTbody = document.getElementById('full-exam-routine-tbody');
+            const adminBtns = (isAdminLoggedIn && id) ? `
+                <div class="mt-1 flex gap-1">
+                    <button class="bg-sky-600 text-white px-2 py-0.5 rounded text-xs font-bold" onclick="editExamItem('${id}', '${item.name}', '${item.cls}', '${item.date}')">Edit</button>
+                    <button class="bg-rose-600 text-white px-2 py-0.5 rounded text-xs font-bold" onclick="deleteFromFirebase('exams/${id}')">Del</button>
+                </div>` : '';
+            const rowHtml = `<td class="p-2.5 font-bold text-indigo-950">${item.name}</td><td class="p-2.5 text-slate-700">${item.cls}</td><td class="p-2.5 font-bold text-blue-700">${item.date}${adminBtns}</td>`;
+            
+            const tr1 = document.createElement('tr');
+            tr1.innerHTML = rowHtml;
+            tbody.prepend(tr1);
+
+            if (fullTbody) {
+                const tr2 = document.createElement('tr');
+                tr2.innerHTML = rowHtml;
+                fullTbody.prepend(tr2);
+            }
+
+            if (item.fileUrl) {
+                document.getElementById('routine-download-slot').innerHTML = `<a href="${item.fileUrl}" download="${item.fileName || 'Routine'}" class="btn-3d btn-orange py-1 px-3 text-xs">📥 রুটিন ডাউনলোড</a>`;
+            }
+        }
+
+        async function addResultDate() {
+            const examName = document.getElementById('resultExamName').value.trim();
+            const resDate = document.getElementById('resultDateInput').value.trim();
+            const fileInput = document.getElementById('resultPdfInput');
+            if (!examName || !resDate) return showToast("পরীক্ষার নাম ও তারিখ দিন!", true);
+
+            const saveRes = async (fileDataUrl, fileName) => {
+                const resData = { examName, resDate, fileUrl: fileDataUrl || "", fileName: fileName || "", createdAt: Date.now() };
+                if (isFirebaseReady()) {
+                    await saveToFirebase("results", resData, "POST");
+                    loadAllLiveData();
+                } else {
+                    renderResultCard(null, resData);
+                }
+                document.getElementById('resultExamName').value = '';
+                document.getElementById('resultDateInput').value = '';
+                fileInput.value = '';
+                showToast("✔ রেজাল্ট ডেট যুক্ত হয়েছে!");
+            };
+
+            if (fileInput.files && fileInput.files[0]) {
+                const f = fileInput.files[0];
+                const reader = new FileReader();
+                reader.onload = (e) => saveRes(e.target.result, f.name);
+                reader.readAsDataURL(f);
+            } else {
+                saveRes("", "");
+            }
+        }
+
+        function renderResultCard(id, item) {
+            const container = document.getElementById('result-updates-list');
+            const div = document.createElement('div');
+            div.className = 'bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-300 border-l-4 border-l-emerald-600 p-4 rounded-xl';
+            const delBtn = (isAdminLoggedIn && id) ? `<button class="bg-rose-600 text-white px-2.5 py-1 rounded text-xs font-bold" onclick="deleteFromFirebase('results/${id}')">Delete</button>` : '';
+            const dlBtn = item.fileUrl ? `<a href="${item.fileUrl}" download="${item.fileName || 'Result'}" class="btn-3d btn-green py-1.5 px-3 text-xs">📥 দেখুন</a>` : '';
+
+            div.innerHTML = `
+                <div class="flex justify-between items-center flex-wrap gap-2">
+                    <div>
+                        <strong class="text-emerald-950 text-base block">${item.examName}</strong>
+                        <p class="text-sm text-emerald-800 mt-0.5">📅 ফলাফল প্রকাশের তারিখ: <strong class="text-rose-700">${item.resDate}</strong></p>
+                    </div>
+                    <div class="flex gap-2 items-center">${dlBtn}${delBtn}</div>
+                </div>`;
+            container.prepend(div);
+        }
+
+        // Privacy Protection: Hide Mobile No & Class Columns in Kanyashree Excel/CSV for Public Visitors
+        function hideSensitiveColumnsInHtml(htmlString) {
+            if (isAdminLoggedIn) return htmlString;
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = htmlString;
+
+            const tables = tempDiv.querySelectorAll('table');
+            tables.forEach(table => {
+                const rows = Array.from(table.querySelectorAll('tr'));
+                if (rows.length === 0) return;
+
+                const hiddenColIndexes = new Set();
+
+                rows.slice(0, 2).forEach(row => {
+                    const cells = Array.from(row.children);
+                    cells.forEach((cell, idx) => {
+                        const txt = cell.textContent.trim().toLowerCase();
+                        if (
+                            txt.includes('mobile') || txt.includes('phone') || txt.includes('contact') ||
+                            txt.includes('mob') || txt.includes('cell') || txt.includes('মোবাইল') ||
+                            txt.includes('ফোন') || txt === 'class' || txt.includes('class ') ||
+                            txt.includes(' class') || txt.includes('শ্রেণি') || txt.includes('শ্রেণী')
+                        ) {
+                            hiddenColIndexes.add(idx);
+                        }
+                    });
+                });
+
+                rows.forEach(row => {
+                    const cells = Array.from(row.children);
+                    cells.forEach((cell, idx) => {
+                        if (/(?:\+?91[\s-]?)?[6-9]\d{9}\b/.test(cell.textContent)) {
+                            hiddenColIndexes.add(idx);
+                        }
+                    });
+                });
+
+                rows.forEach(row => {
+                    const cells = Array.from(row.children);
+                    for (let i = cells.length - 1; i >= 0; i--) {
+                        if (hiddenColIndexes.has(i)) {
+                            cells[i].remove();
+                        } else {
+                            cells[i].textContent = cells[i].textContent.replace(/(?:\+?91[\s-]?)?[6-9]\d{9}\b/g, '***');
+                        }
+                    }
+                });
+            });
+
+            return tempDiv.innerHTML;
+        }
+
+        function uploadKanyashreeDocument() {
+            const title = document.getElementById('kanyaDocTitle').value.trim() || "কন্যাশ্রী অফিসিয়াল তালিকা";
+            const fileInput = document.getElementById('kanyaFileInput');
+            if (!fileInput.files || !fileInput.files[0]) return showToast("ফাইল বেছে নিন!", true);
+
+            const file = fileInput.files[0];
+            const fileName = file.name.toLowerCase();
+
+            const publishKanya = async (docObj) => {
+                if (isFirebaseReady()) {
+                    await saveToFirebase("kanyashreeDocs", docObj, "POST");
+                    loadAllLiveData();
+                } else {
+                    renderKanyashreeDoc(null, docObj);
+                }
+                document.getElementById('kanyaDocTitle').value = '';
+                fileInput.value = '';
+                showToast("✔ কন্যাশ্রী পোর্টালে প্রকাশিত হয়েছে! (Mobile ও Class কলাম গোপন রাখা হয়েছে)");
+            };
+
+            if (file.type.startsWith('image/')) {
+                compressImage(file, 1000, function(dataUrl) {
+                    publishKanya({ type: "image", title, fileName: file.name, fileUrl: dataUrl, createdAt: Date.now() });
+                });
+            } else if (fileName.endsWith('.xlsx') || fileName.endsWith('.xls') || fileName.endsWith('.csv')) {
+                const readerDataUrl = new FileReader();
+                readerDataUrl.onload = function(evUrl) {
+                    const fileUrl = evUrl.target.result;
+                    const readerArray = new FileReader();
+                    readerArray.onload = function(evArr) {
+                        const data = new Uint8Array(evArr.target.result);
+                        const workbook = XLSX.read(data, { type: 'array' });
+                        const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+                        const htmlTable = XLSX.utils.sheet_to_html(firstSheet);
+                        publishKanya({ type: "excel", title, fileName: file.name, fileUrl, htmlTable, createdAt: Date.now() });
+                    };
+                    readerArray.readAsArrayBuffer(file);
+                };
+                readerDataUrl.readAsDataURL(file);
+            } else {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    publishKanya({ type: "pdf", title, fileName: file.name, fileUrl: e.target.result, createdAt: Date.now() });
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function renderKanyashreeDoc(id, doc) {
+            const container = document.getElementById('kanyashree-uploads-container');
+            const emptyMsg = document.getElementById('kanyashree-empty-msg');
+            if (emptyMsg) emptyMsg.style.display = 'none';
+
+            const card = document.createElement('div');
+            card.className = 'bg-rose-50/70 border border-pink-200 border-l-4 border-l-pink-600 rounded-2xl p-4';
+            const delBtn = (isAdminLoggedIn && id) ? `<button class="bg-rose-600 text-white px-2.5 py-1 rounded text-xs font-bold ml-2" onclick="deleteFromFirebase('kanyashreeDocs/${id}')">Delete</button>` : '';
+
+            if (doc.type === "image") {
+                card.innerHTML = `<div class="flex justify-between items-center flex-wrap gap-2"><h4 class="font-bold text-pink-900">🖼️ ${doc.title}</h4><div><a href="${doc.fileUrl}" download="${doc.fileName}" class="btn-3d btn-pink py-1.5 px-3 text-xs">📥 ডাউনলোড</a>${delBtn}</div></div><img src="${doc.fileUrl}" class="w-full max-h-[550px] object-contain rounded-xl mt-3 bg-white">`;
+            } else if (doc.type === "excel") {
+                const safeHtmlTable = hideSensitiveColumnsInHtml(doc.htmlTable);
+                const adminExcelBtn = isAdminLoggedIn 
+                    ? `<a href="${doc.fileUrl}" download="${doc.fileName}" class="btn-3d btn-green py-1.5 px-3 text-xs">📥 Original Excel (Admin)</a>` 
+                    : `<span class="bg-amber-100 text-amber-900 border border-amber-400 px-3 py-1 rounded-full text-xs font-bold">🔒 তথ্যের সুরক্ষায় ব্যক্তিগত কলাম গোপন রাখা হয়েছে</span>`;
+
+                card.innerHTML = `
+                    <div class="flex justify-between items-center flex-wrap gap-2">
+                        <h4 class="font-bold text-emerald-900">📊 ${doc.title}</h4>
+                        <div class="flex items-center gap-2 flex-wrap">${adminExcelBtn}${delBtn}</div>
+                    </div>
+                    <div class="excel-table-wrapper overflow-x-auto mt-3 rounded-xl border border-pink-200">${safeHtmlTable}</div>`;
+            } else {
+                card.innerHTML = `<div class="flex justify-between items-center flex-wrap gap-2"><h4 class="font-bold text-pink-900">📄 ${doc.title}</h4><div><a href="${doc.fileUrl}" download="${doc.fileName}" class="btn-3d btn-pink py-1.5 px-3 text-xs">📥 ডাউনলোড</a>${delBtn}</div></div>`;
+            }
+            container.prepend(card);
+        }
+
+        async function loadAllLiveData() {
+            if (!isFirebaseReady()) return;
+            try {
+                const res = await fetch(`${FIREBASE_DB_URL}/.json`);
+                const data = await res.json();
+                if (!data) return;
+
+                if (data.settings) {
+                    if (data.settings.logo && data.settings.logo.url) setLogoImage(data.settings.logo.url);
+                    if (data.settings.mainPhoto && data.settings.mainPhoto.url) document.getElementById('main-school-photo').src = data.settings.mainPhoto.url;
+                    if (data.settings.aboutText) document.getElementById('display-about-text').innerHTML = `<p>${data.settings.aboutText.replace(/\n/g, '<br>')}</p>`;
+                    if (data.settings.officeText) document.getElementById('display-office-text').innerHTML = `<p>${data.settings.officeText.replace(/\n/g, '<br>')}</p>`;
+                    if (data.settings.schoolMeta) {
+                        schoolMeta = { ...DEFAULT_META, ...data.settings.schoolMeta };
+                        localStorage.setItem('bghs_school_meta_v2', JSON.stringify(schoolMeta));
+                        renderStructuredSections();
+                    }
+                }
+
+                if (data.notices) {
+                    const ul = document.getElementById('notice-board-list');
+                    ul.innerHTML = '';
+                    Object.entries(data.notices).forEach(([id, item]) => {
+                        renderNoticeItem(id, item);
+                        appendToTicker(`(${item.date}) ${item.text}`);
+                    });
+                }
+
+                if (data.exams) {
+                    const tbody = document.getElementById('exam-routine-tbody');
+                    const fullTbody = document.getElementById('full-exam-routine-tbody');
+                    tbody.innerHTML = '';
+                    if (fullTbody) fullTbody.innerHTML = '';
+                    Object.entries(data.exams).forEach(([id, item]) => renderExamRow(id, item));
+                }
+
+                if (data.results) {
+                    const container = document.getElementById('result-updates-list');
+                    container.innerHTML = '';
+                    Object.entries(data.results).forEach(([id, item]) => renderResultCard(id, item));
+                }
+
+                if (data.kanyashreeDocs) {
+                    const container = document.getElementById('kanyashree-uploads-container');
+                    container.innerHTML = '';
+                    Object.entries(data.kanyashreeDocs).forEach(([id, doc]) => renderKanyashreeDoc(id, doc));
+                }
+
+                if (data.gallery) {
+                    const grid = document.getElementById('school-gallery-grid');
+                    grid.innerHTML = `
+                        <div class="gallery-item bg-white rounded-2xl overflow-hidden shadow-md border border-slate-200 flex flex-col" data-date="DEFAULT">
+                            <img src="school.jpg" onerror="this.onerror=null; this.src='school.png';" alt="School Building" class="w-full h-56 object-cover">
+                            <div class="p-4 text-center"><p class="font-bold text-indigo-950">আমাদের বিদ্যালয় প্রাঙ্গণ</p><span class="text-xs text-slate-500">BALI GRAMIN HIGH SCHOOL (H S)</span></div>
+                        </div>`;
+                    Object.entries(data.gallery).forEach(([id, item]) => renderGalleryCard(id, item));
+                    updateGalleryDateFilterOptions();
+                }
+            } catch (err) {
+                console.error("Load error:", err);
+            }
+        }
+
+        window.onload = function() {
+            const savedLogo = localStorage.getItem('bghs_logo');
+            if (savedLogo) setLogoImage(savedLogo);
+            const savedMainPhoto = localStorage.getItem('bghs_main_photo');
+            if (savedMainPhoto) document.getElementById('main-school-photo').src = savedMainPhoto;
+            
+            // Sync initial default exam rows to full exam table
+            const fullTbody = document.getElementById('full-exam-routine-tbody');
+            if (fullTbody) {
+                fullTbody.innerHTML = document.getElementById('exam-routine-tbody').innerHTML;
+            }
+
+            renderStructuredSections();
+            loadAllLiveData();
+        };
+    </script>
+</body>
+</html>
